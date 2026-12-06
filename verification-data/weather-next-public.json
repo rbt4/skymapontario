@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-06T07:38:15.587Z",
+  "runs": 359,
+  "pending": 208,
+  "source": "Google DeepMind WeatherNext 2 via Open-Meteo Ensemble API",
+  "model": "google_weathernext2_ensemble",
+  "locations": [
+    {
+      "id": "toronto",
+      "name": "Toronto"
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa"
+    },
+    {
+      "id": "hamilton",
+      "name": "Hamilton"
+    },
+    {
+      "id": "london",
+      "name": "London"
+    },
+    {
+      "id": "windsor",
+      "name": "Windsor"
+    },
+    {
+      "id": "kingston",
+      "name": "Kingston"
+    },
+    {
+      "id": "sudbury",
+      "name": "Greater Sudbury"
+    },
+    {
+      "id": "thunder-bay",
+      "name": "Thunder Bay"
+    }
+  ],
+  "leads": [
+    6,
+    12,
+    24,
+    48,
+    72
+  ],
+  "note": "Prospective out-of-sample verification. Ensemble precipitation probability is the fraction of usable members at or above 0.10 mm/h. Missing forecast or observation values are excluded, never coerced to dry weather.",
+  "byLead": [
+    {
+      "source": "weathernext2",
+      "lead": 6,
+      "samples": 2840,
+      "hits": 144,
+      "misses": 81,
+      "falseAlarms": 335,
+      "correctDry": 2280,
+      "brierSum": 319.54385396000094,
+      "brierN": 2840,
+      "amountAbsSum": 308.5309999999999,
+      "amountN": 2291,
+      "accuracy": 0.8535211267605634,
+      "pod": 0.64,
+      "far": 0.6993736951983298,
+      "csi": 0.2571428571428571,
+      "brier": 0.1125154415352116,
+      "amountMAE": 0.13467088607594932
+    },
+    {
+      "source": "weathernext2",
+      "lead": 12,
+      "samples": 2840,
+      "hits": 136,
+      "misses": 76,
+      "falseAlarms": 334,
+      "correctDry": 2294,
+      "brierSum": 312.4959219400011,
+      "brierN": 2840,
+      "amountAbsSum": 276.6299999999999,
+      "amountN": 2286,
+      "accuracy": 0.8556338028169014,
+      "pod": 0.6415094339622641,
+      "far": 0.7106382978723405,
+      "csi": 0.2490842490842491,
+      "brier": 0.11003377533098631,
+      "amountMAE": 0.12101049868766399
+    },
+    {
+      "source": "weathernext2",
+      "lead": 24,
+      "samples": 2832,
+      "hits": 168,
+      "misses": 82,
+      "falseAlarms": 319,
+      "correctDry": 2263,
+      "brierSum": 299.073365340001,
+      "brierN": 2832,
+      "amountAbsSum": 245.78099999999966,
+      "amountN": 2259,
+      "accuracy": 0.8584039548022598,
+      "pod": 0.672,
+      "far": 0.6550308008213552,
+      "csi": 0.29525483304042177,
+      "brier": 0.10560500188559356,
+      "amountMAE": 0.10880079681274886
+    },
+    {
+      "source": "weathernext2",
+      "lead": 48,
+      "samples": 2824,
+      "hits": 154,
+      "misses": 84,
+      "falseAlarms": 304,
+      "correctDry": 2282,
+      "brierSum": 292.69472989000116,
+      "brierN": 2824,
+      "amountAbsSum": 270.2259999999997,
+      "amountN": 2251,
+      "accuracy": 0.8626062322946175,
+      "pod": 0.6470588235294118,
+      "far": 0.6637554585152838,
+      "csi": 0.28413284132841327,
+      "brier": 0.10364544259560947,
+      "amountMAE": 0.12004709018214114
+    },
+    {
+      "source": "weathernext2",
+      "lead": 72,
+      "samples": 2816,
+      "hits": 131,
+      "misses": 112,
+      "falseAlarms": 283,
+      "correctDry": 2290,
+      "brierSum": 275.5748805900014,
+      "brierN": 2816,
+      "amountAbsSum": 227.29199999999955,
+      "amountN": 2263,
+      "accuracy": 0.8597301136363636,
+      "pod": 0.5390946502057613,
+      "far": 0.6835748792270532,
+      "csi": 0.24904942965779467,
+      "brier": 0.09786039793679026,
+      "amountMAE": 0.10043835616438336
+    }
+  ]
+}
