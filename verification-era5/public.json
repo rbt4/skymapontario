@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T05:47:04.929Z",
+  "cursor": "2026-12-11",
+  "days": 31756,
+  "first": "1940-01-01",
+  "last": "2026-12-10",
+  "columns": [
+    "date",
+    "pacific_pressure",
+    "west_pressure",
+    "prairie_pressure",
+    "great_lakes_pressure",
+    "east_pressure",
+    "gulf_pressure",
+    "west_east_pressure_gradient",
+    "gulf_gl_pressure_gradient",
+    "gl_temperature",
+    "prairie_gl_temperature_contrast",
+    "gl_dewpoint",
+    "gulf_gl_moisture_gradient",
+    "gulf_northward_moisture_flux",
+    "ohio_northward_moisture_flux",
+    "gl_wind_u",
+    "gl_wind_v",
+    "gl_cyclone_proxy"
+  ],
+  "normalisation": [
+    {
+      "name": "pacific_pressure",
+      "n": 31756,
+      "mean": 1016.685,
+      "sd": 11.152
+    },
+    {
+      "name": "west_pressure",
+      "n": 31756,
+      "mean": 1015.107,
+      "sd": 7.484
+    },
+    {
+      "name": "prairie_pressure",
+      "n": 31756,
+      "mean": 1016.803,
+      "sd": 8.185
+    },
+    {
+      "name": "great_lakes_pressure",
+      "n": 31756,
+      "mean": 1016.48,
+      "sd": 8.269
+    },
+    {
+      "name": "east_pressure",
+      "n": 31756,
+      "mean": 1016.094,
+      "sd": 6.788
+    },
+    {
+      "name": "gulf_pressure",
+      "n": 31756,
+      "mean": 1017.128,
+      "sd": 4.677
+    },
+    {
+      "name": "west_east_pressure_gradient",
+      "n": 31756,
+      "mean": -0.205,
+      "sd": 14.31
+    },
+    {
+      "name": "gulf_gl_pressure_gradient",
+      "n": 31756,
+      "mean": -0.648,
+      "sd": 8.579
+    },
+    {
+      "name": "gl_temperature",
+      "n": 31756,
+      "mean": 4.909,
+      "sd": 10.006
+    },
+    {
+      "name": "prairie_gl_temperature_contrast",
+      "n": 31756,
+      "mean": 6.172,
+      "sd": 6.719
+    },
+    {
+      "name": "gl_dewpoint",
+      "n": 31756,
+      "mean": 1.892,
+      "sd": 10.108
+    },
+    {
+      "name": "gulf_gl_moisture_gradient",
+      "n": 31756,
+      "mean": 15.154,
+      "sd": 11.898
+    },
+    {
+      "name": "gulf_northward_moisture_flux",
+      "n": 31756,
+      "mean": 81.488,
+      "sd": 519.288
+    },
+    {
+      "name": "ohio_northward_moisture_flux",
+      "n": 31574,
+      "mean": 47.958,
+      "sd": 163.748
+    },
+    {
+      "name": "gl_wind_u",
+      "n": 31756,
+      "mean": 6.232,
+      "sd": 17.93
+    },
+    {
+      "name": "gl_wind_v",
+      "n": 31756,
+      "mean": -0.851,
+      "sd": 19.118
+    },
+    {
+      "name": "gl_cyclone_proxy",
+      "n": 31756,
+      "mean": -0.403,
+      "sd": 5.015
+    }
+  ],
+  "note": "Compact ERA5 analog memory. Raw global grids are intentionally not stored; physically meaningful upstream gradients and transport proxies are retained to reduce noise and overfitting."
+}
