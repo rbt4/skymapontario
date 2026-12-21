@@ -22,7 +22,6 @@ The single source of truth is [`version.json`](version.json). `scripts/prepare-r
 - Web app: `https://rbt4.github.io/skymapontario/app/` (visit check: `app/#visit`)
 - Latest Android APK: `https://rbt4.github.io/skymapontario/download/SkyMap-Ontario-latest.apk`
 - APK checksum: `https://rbt4.github.io/skymapontario/download/SkyMap-Ontario-latest.apk.sha256`
-- Optional support: `https://ko-fi.com/rbt4dev`
 
 Old `/app/lab/` links redirect to `/app/`.
 
@@ -82,4 +81,8 @@ Weather information can be delayed, preliminary or unavailable. SkyMap Ontario i
 
 ## License
 
-No project-wide license has been published. Ask the maintainer before redistributing the code. Third-party components retain their own licenses.
+Original project code is available under the [MIT License](LICENSE). Third-party components and content retain their own terms.
+
+## Support
+
+[Support development on Ko-fi](https://ko-fi.com/rbt4dev)
