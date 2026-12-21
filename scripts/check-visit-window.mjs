@@ -27,8 +27,23 @@ if (api.minutesInForecastDay(start) !== 16 * 60 || api.minutesInForecastDay(end)
 
 api.state.zone = 'America/Winnipeg';
 const centralStart = api.forecastDateAt(visitDay, 16 * 60);
-if (api.minutesInForecastDay(centralStart) !== 16 * 60 || centralStart.getTime() === start.getTime()) {
+if (api.minutesInForecastDay(centralStart) !== 16 * 60) {
   throw new Error('An Ontario Central Time visit did not preserve 4 PM local time');
+}
+// Offset equality depends on the date and time-zone database. Check fixed,
+// unambiguous historical winter and summer instants against independent UTC
+// expectations rather than assuming the two zones always differ today.
+for (const [day, torontoUTC, winnipegUTC] of [
+  ['2025-01-15', '2025-01-15T21:00:00.000Z', '2025-01-15T22:00:00.000Z'],
+  ['2025-07-15', '2025-07-15T20:00:00.000Z', '2025-07-15T21:00:00.000Z']
+]) {
+  for (const [zone, expected] of [['America/Toronto', torontoUTC], ['America/Winnipeg', winnipegUTC]]) {
+    api.state.zone = zone;
+    const actual = api.forecastDateAt(day, 16 * 60);
+    if (actual.toISOString() !== expected || api.minutesInForecastDay(actual) !== 16 * 60) {
+      throw new Error(`${zone} 4 PM on ${day}: expected ${expected}, got ${actual.toISOString()}`);
+    }
+  }
 }
 api.state.zone = 'America/Toronto';
 
