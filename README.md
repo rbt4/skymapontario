@@ -1,10 +1,18 @@
 # SkyMap Ontario
 
-**Will rain reach your plans?**
+Choose a point in Ontario to compare observed radar with the forecast for the hours ahead. SkyMap runs in the browser and on Android.
 
-SkyMap Ontario is one Ontario weather app built around one exact point. The map joins measured ECCC radar, the official radar extrapolation and HRDPS 2.5 km guidance in a single timeline. The forecast deck turns four independent forecast families into a seven-day RainLine through a governed evidence router. The visit check answers the practical question: choose a place and exact arrival and departure times, see whether rain reaches it, then share a large, readable PNG or GIF.
+## Preview
 
-Version 40 merges what used to be two products, the 18.x app and the Future Lab (Forecast Lab 19–34), into one. The Lab's forecast engine is now the app. The old app's visit check, sharing, alerts, air quality, map layers and Android bridge are rebuilt on top of it.
+![SkyMap Ontario website showing the Toronto map and weather controls.](docs/preview.png)
+
+## Getting started
+
+[Open the web app](https://rbt4.github.io/skymapontario/app/) and select a location. For Android downloads and checksums, see [Current release](#current-release).
+
+## Status
+
+The web app is live. [version.json](version.json) identifies the current release.
 
 ## Current release
 
@@ -71,3 +79,7 @@ android/app/build/outputs/apk/release/android-app-release.apk
 The release key is intentionally committed and publicly readable to provide zero-setup update continuity. It does not provide exclusive publisher authentication. See [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md).
 
 Weather information can be delayed, preliminary or unavailable. SkyMap Ontario is independent and does not replace official warnings or emergency instructions.
+
+## License
+
+No project-wide license has been published. Ask the maintainer before redistributing the code. Third-party components retain their own licenses.

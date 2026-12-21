@@ -7,3 +7,11 @@ local.properties
 *.jks
 !android/app/signing/skymap-public-release.jks
 *.keystore
+
+# Local files
+.DS_Store
+Thumbs.db
+*.swp
+.env
+.env.local
+*.log
