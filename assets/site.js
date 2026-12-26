@@ -90,6 +90,9 @@
     return (((Number(match[1]) || 0) * 24 + (Number(match[2]) || 0)) * 60 + (Number(match[3]) || 0)) * 60 * 1000;
   }
 
+  // GeoMet matches times as exact text and rejects milliseconds (…:00.000Z), so drop them.
+  const wmsTime = value => new Date(value).toISOString().replace(/\.\d{3}Z$/, 'Z');
+
   function expandTimes(value) {
     const text = String(value || '').trim();
     if (!text) return [];
@@ -101,7 +104,7 @@
     const step = parsePeriod(periodValue);
     if (!Number.isFinite(start) || !Number.isFinite(end) || !step) return [];
     const output = [];
-    for (let time = start; time <= end && output.length < 1000; time += step) output.push(new Date(time).toISOString());
+    for (let time = start; time <= end && output.length < 1000; time += step) output.push(wmsTime(time));
     return output;
   }
 

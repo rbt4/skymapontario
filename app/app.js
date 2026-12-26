@@ -206,13 +206,15 @@
   function directChildText(node,name) { for(const child of node.children||[]) if(child.localName===name)return child.textContent?.trim()||''; return ''; }
   function findLayer(xml,name) { for(const node of xml.getElementsByTagNameNS('*','Layer')) if(directChildText(node,'Name')===name)return node; return null; }
   function durationMinutes(value) { const m=/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?$/.exec(value||''); return m?((+m[1]||0)*1440+(+m[2]||0)*60+(+m[3]||0)):60; }
+  // GeoMet matches times as exact text and rejects milliseconds (…:00.000Z), so drop them.
+  const wmsTime=value=>new Date(value).toISOString().replace(/\.\d{3}Z$/,'Z');
   function expandTimes(value) {
     const raw=(value||'').trim(); if(!raw)return [];
-    if(raw.includes(','))return raw.split(',').map(v=>new Date(v.trim()).toISOString()).filter(Boolean);
-    if(!raw.includes('/'))return [new Date(raw).toISOString()];
+    if(raw.includes(','))return raw.split(',').map(v=>wmsTime(v.trim())).filter(Boolean);
+    if(!raw.includes('/'))return [wmsTime(raw)];
     const [a,b,p]=raw.split('/'); const start=new Date(a).getTime(),end=new Date(b).getTime(),step=durationMinutes(p)*60000; const out=[];
     if(!Number.isFinite(start)||!Number.isFinite(end)||!step)return out;
-    for(let t=start;t<=end&&out.length<1500;t+=step)out.push(new Date(t).toISOString()); return out;
+    for(let t=start;t<=end&&out.length<1500;t+=step)out.push(wmsTime(t)); return out;
   }
   function geometEndpoints() { return IS_NATIVE?[NATIVE_GEOMET,GEOMET]:[GEOMET]; }
   async function geometFetch(params,{timeout=12000}={}) {

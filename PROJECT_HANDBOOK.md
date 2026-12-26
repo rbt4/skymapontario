@@ -6,7 +6,7 @@
 
 Ontario point weather, radar, forecasts and visit planning.
 
-**Documented version:** 40.0.2
+**Documented version:** 40.0.3
 
 **Evidence:** Forecast intelligence run succeeded Dec 3. A later build-and-deploy run failed at the existing source validation gate: an Ontario Central Time visit did not preserve 4 PM local time. Android packaging and deployment were skipped. [Failed run](https://github.com/rbt4/skymapontario/actions/runs/47126663919).
 
