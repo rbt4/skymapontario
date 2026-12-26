@@ -189,16 +189,19 @@
     return match ? ((+match[1] || 0) * 1440 + (+match[2] || 0) * 60 + (+match[3] || 0)) : 60;
   }
 
+  // GeoMet matches times as exact text and rejects milliseconds (…:00.000Z), so drop them.
+  const wmsTime = value => new Date(value).toISOString().replace(/\.\d{3}Z$/, 'Z');
+
   function expandTimes(value) {
     const raw = (value || '').trim();
     if (!raw) return [];
-    if (raw.includes(',')) return raw.split(',').map(item => new Date(item.trim()).toISOString()).filter(Boolean);
-    if (!raw.includes('/')) return [new Date(raw).toISOString()];
+    if (raw.includes(',')) return raw.split(',').map(item => wmsTime(item.trim())).filter(Boolean);
+    if (!raw.includes('/')) return [wmsTime(raw)];
     const [a, b, period] = raw.split('/');
     const start = new Date(a).getTime(), end = new Date(b).getTime(), step = durationMinutes(period) * 60000;
     const out = [];
     if (!Number.isFinite(start) || !Number.isFinite(end) || !step) return out;
-    for (let t = start; t <= end && out.length < 800; t += step) out.push(new Date(t).toISOString());
+    for (let t = start; t <= end && out.length < 800; t += step) out.push(wmsTime(t));
     return out;
   }
 
@@ -328,7 +331,7 @@
       });
       const values = await Promise.all(selected.slice(0, 7).map(async time => ({
         time,
-        probability: await queryLayerPoint(layer, style, new Date(time).toISOString(), meta.reference, lat, lon, 100).catch(() => null)
+        probability: await queryLayerPoint(layer, style, wmsTime(time), meta.reference, lat, lon, 100).catch(() => null)
       })));
       return values.filter(row => row.probability != null);
     } catch (_) {
