@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06101a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <title>Privacy — SkyMap Ontario</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <style>.privacy{width:min(760px,calc(100% - 32px));margin:auto;padding:110px 0 80px}.privacy h1{margin:0 0 18px;font-size:clamp(44px,7vw,72px);line-height:.95;letter-spacing:-3px}.privacy h2{margin:36px 0 10px;font-size:23px;letter-spacing:-.02em}.privacy p,.privacy li{color:#b3c6d4;font-size:16px;line-height:1.7}.privacy a{color:#64dbff}.privacy .back{display:inline-flex;margin-bottom:40px;text-decoration:none;font-size:13px;font-weight:700}</style>
+</head>
+<body>
+  <main class="privacy">
+    <a class="back" href="./">← Back to SkyMap Ontario</a>
+    <h1>Privacy,<br>kept simple.</h1>
+    <p>SkyMap Ontario does not require an account and does not operate an advertising profile. The website and app request public weather information needed to display the selected location and forecast.</p>
+    <h2>Live location</h2>
+    <p>On first launch SkyMap asks once for your device location so the forecast pinpoint starts where you are. You can also tap My location at any time. The coordinates are used to request nearby public weather data and are stored only in the browser's or app's local storage so SkyMap reopens at the same point. On Android the saved point is also used for background forecast refreshes on the device. SkyMap does not maintain a user-location server.</p>
+    <h2>Weather evidence</h2>
+    <p>For the active pinpoint SkyMap requests Environment and Climate Change Canada radar, radar extrapolation, HRDPS and REPS guidance, city-page forecasts, weather alerts and AQHI observations, plus point guidance from four forecast families and ensembles through Open-Meteo. A visit check also reads a small ring of nearby points to describe the surrounding rain area. These are ordinary public-data requests made for the active location.</p>
+    <h2>Place search</h2>
+    <p>When you type in place search, the place name is sent to Open-Meteo's public geocoding service to return Ontario matches. A selected place may be stored locally so SkyMap can reopen there.</p>
+    <h2>Local forecast memory</h2>
+    <p>SkyMap keeps a bounded forecast memory in your browser or app storage: recent model responses, the previous forecast for a point (to say whether an event shifted earlier or later), load-speed measurements, and personal verification statistics that compare past forecasts with later official observations. This information stays on the device and is never uploaded. Clearing site data, or removing the Android app, deletes it.</p>
+    <h2>Published verification data</h2>
+    <p>SkyMap reads a public, machine-generated forecast-verification summary from the SkyMap Ontario GitHub repository (raw.githubusercontent.com). Nothing about you is sent beyond an ordinary web request.</p>
+    <h2>Shared visit cards</h2>
+    <p>When you choose Share large image or Share short GIF, SkyMap creates the file on your device from the selected place, visit window and public weather guidance. SkyMap does not upload the generated file. It is passed only to the app or person you select in your device's share sheet.</p>
+    <h2>Public services</h2>
+    <p>Weather and place-search requests are sent to public services used by the app, including Environment and Climate Change Canada, Open-Meteo, Esri and OpenStreetMap map tiles, and GitHub. Those services may receive ordinary request information such as IP address and browser or app user agent under their own policies.</p>
+    <h2>Ko-fi and external links</h2>
+    <p>Ko-fi, GitHub and official-source links open external websites. SkyMap does not receive payment details from Ko-fi.</p>
+    <h2>Contact</h2>
+    <p>Project questions can be raised through the <a href="https://github.com/rbt4/skymapontario">SkyMap Ontario GitHub repository</a>.</p>
+  </main>
+</body>
+</html>

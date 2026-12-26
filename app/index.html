@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#041019">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org https://geo.weather.gc.ca; connect-src 'self' https://appassets.androidplatform.net https://geo.weather.gc.ca https://api.weather.gc.ca https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'">
+  <title>SkyMap Ontario — Will it rain on your plans?</title>
+  <meta name="description" content="A living Ontario weather map centred on your exact point: measured radar, official nowcast and HRDPS guidance in one timeline, seven-day rain timing, visit checks you can share, alerts and air quality.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#forecast-rail">Skip to exact-point forecast</a>
+
+  <header class="app-bar">
+    <a class="brand" href="../" aria-label="SkyMap Ontario home">
+      <img src="icon.svg" alt="">
+      <span><b>SkyMap</b><small>ONTARIO</small></span>
+    </a>
+
+    <button class="place-search-trigger" id="place-button" type="button" aria-label="Search or change forecast point">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <span class="search-copy"><small>FORECAST FOR</small><b id="place-name">Finding your location…</b></span>
+      <span class="search-hint">Search place or tap map</span>
+    </button>
+
+    <div class="app-actions">
+      <button id="locate-button" class="icon-button" type="button" aria-label="Use my exact location"><span>◎</span><em>My location</em></button>
+      <button id="visit-button" class="icon-button visit-trigger" type="button" aria-label="Check a visit window"><span>◷</span><em>Visit check</em></button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="map-stage" aria-label="Living future radar">
+      <div id="future-map" class="future-map"></div>
+      <div class="map-atmosphere" aria-hidden="true"></div>
+
+      <div class="status-cluster">
+        <div class="source-phase" id="source-phase" data-phase="observed">
+          <i></i><span><small id="phase-kicker">OBSERVED</small><b id="phase-title">Measured radar</b></span>
+        </div>
+        <div class="feed-health" id="feed-health" data-state="loading">
+          <i></i><span><b id="feed-title">Connecting weather sources</b><small id="feed-detail">Environment Canada and four forecasts</small></span>
+        </div>
+      </div>
+
+      <button class="alert-banner" id="alert-banner" type="button" hidden aria-haspopup="dialog">
+        <i aria-hidden="true">!</i><span><b id="alert-headline">Weather alert</b><small id="alert-detail">Environment Canada</small></span><em>Details</em>
+      </button>
+
+      <div class="layer-rail" role="group" aria-label="Map layer">
+        <button type="button" data-map-mode="rain" aria-pressed="true">Rain</button>
+        <button type="button" data-map-mode="storm" aria-pressed="false">Storms</button>
+        <button type="button" data-map-mode="smoke" aria-pressed="false">Smoke</button>
+        <button type="button" data-map-mode="air" aria-pressed="false">Air</button>
+        <button type="button" data-map-mode="temp" aria-pressed="false">Temp</button>
+      </div>
+
+      <div class="point-readout" id="point-readout" data-state="loading" aria-live="polite">
+        <span class="point-readout-kicker" id="point-readout-kicker">AT THIS POINT</span>
+        <b id="point-readout-title">Loading…</b>
+        <small id="point-readout-copy">Radar and forecasts are loading.</small>
+      </div>
+
+      <div class="intensity-key" id="map-legend" data-kind="rain" aria-label="Map legend">
+        <span><i data-kind="drizzle"></i><b>Few drops</b></span>
+        <span><i data-kind="rain"></i><b>Rain</b></span>
+        <span><i data-kind="heavy"></i><b>Heavy</b></span>
+        <span><i data-kind="snow"></i><b>Snow</b></span>
+      </div>
+
+      <div class="map-controls">
+        <button id="map-locate" type="button" aria-label="Centre on forecast point">◎</button>
+        <button id="map-zoom" type="button" aria-label="Show Ontario overview">⌗</button>
+      </div>
+
+      <section class="forecast-rail" id="forecast-rail" aria-label="Exact-point precipitation timing">
+        <div class="rail-status" data-state="loading" id="rail-status">
+          <small id="answer-eyebrow">AT THIS EXACT POINT</small>
+          <b id="answer-title">Checking the next weather event</b>
+          <span id="answer-copy">Combining live radar with four forecasts.</span>
+        </div>
+        <div class="rail-moment"><small>NOW</small><b id="now-condition">Checking</b></div>
+        <div class="rail-moment"><small>FIRST POSSIBLE</small><b id="first-possible">—</b></div>
+        <div class="rail-moment rail-main"><small>MAIN WINDOW</small><b id="main-window">—</b></div>
+        <div class="rail-moment"><small>LIKELY END</small><b id="likely-end">—</b></div>
+        <button class="trust-button" id="why-button" type="button" aria-expanded="false">
+          <small>TRUST</small><b id="forecast-stability">New reading</b><span>＋</span>
+        </button>
+      </section>
+
+      <section class="time-dock" aria-label="Weather time controls">
+        <div class="time-now">
+          <small id="time-kind">MEASURED</small>
+          <b id="time-label">NOW</b>
+          <span id="time-detail">Latest available radar frame</span>
+        </div>
+
+        <div class="time-controller">
+          <div class="phase-labels" aria-hidden="true"><span>PAST</span><span>NEAR FUTURE</span><span>LATER</span></div>
+          <div class="time-track-shell">
+            <div class="time-track" id="time-track" aria-hidden="true"></div>
+            <div class="event-window" id="event-window" aria-hidden="true"></div>
+            <input id="time-slider" type="range" min="0" max="1" value="0" step="1" aria-label="Move through observed and predicted weather">
+          </div>
+          <div class="jump-controls" aria-label="Jump through forecast time">
+            <button type="button" data-jump="now">Now</button>
+            <button type="button" data-jump="30">+30m</button>
+            <button type="button" data-jump="60">+1h</button>
+            <button type="button" data-jump="180">+3h</button>
+            <button type="button" data-jump="tomorrow">Tomorrow</button>
+          </div>
+        </div>
+
+        <div class="playback-controls">
+          <button class="speed-button" id="speed-button" type="button" aria-label="Change playback speed">1×</button>
+          <button class="play-button" id="play-button" type="button" aria-label="Play future weather"><span>▶</span><b>PLAY</b></button>
+        </div>
+      </section>
+
+      <aside class="evidence-drawer" id="evidence-drawer" aria-hidden="true">
+        <header><span><small>WHY THIS ANSWER</small><b>Weather evidence</b></span><button id="evidence-close" type="button" aria-label="Close evidence">×</button></header>
+        <div class="evidence-summary" id="evidence-summary">Waiting for source agreement.</div>
+        <div class="trust-grid">
+          <span><small>EVENT</small><b id="event-confidence">Checking</b></span>
+          <span><small>TIMING</small><b id="timing-confidence">Checking</b></span>
+          <span><small>LAST UPDATE</small><b id="answer-updated">Updating</b></span>
+        </div>
+        <div class="source-grid" id="source-grid"></div>
+        <div class="change-note"><small>WHAT CHANGED</small><p id="change-note">This is the first forecast stored for this point.</p></div>
+        <p class="honesty-note">Observed radar, official extrapolation and model guidance are labelled separately. SkyMap does not replace official alerts.</p>
+      </aside>
+    </section>
+
+    <section class="forecast-deck" aria-labelledby="rainline-heading">
+      <section class="visit-hero" id="visit-hero" aria-labelledby="visit-hero-title">
+        <small id="visit-hero-kicker">VISIT CHECK</small>
+        <h2 id="visit-hero-title">Will it rain on your plans?</h2>
+        <p id="visit-hero-copy">Pick an arrival and departure time in the next 48 hours. SkyMap checks only that window, then makes a large image you can share.</p>
+        <div class="visit-hero-actions">
+          <button class="primary-action" id="visit-hero-button" type="button">Check a visit window</button>
+          <button class="secondary-action" id="visit-share-quick" type="button" hidden>Share image</button>
+        </div>
+      </section>
+
+      <header class="deck-heading">
+        <div><small>NEXT SEVEN DAYS</small><h1 id="rainline-heading">Rain timeline</h1></div>
+        <span id="forecast-stage">Connecting sources</span>
+      </header>
+
+      <section class="next-event" id="next-event">
+        <header><span><small>NEXT WEATHER EVENT</small><h2 id="event-name">Searching the next seven days</h2></span><b id="event-state">WATCHING</b></header>
+        <div class="event-flow" id="event-flow"></div>
+        <p id="event-story">Checking whether the forecasts agree on rain or snow.</p>
+      </section>
+
+      <div class="rainline" id="rainline" aria-live="polite">
+        <div class="rainline-loading">Loading the forecast…</div>
+      </div>
+
+      <section class="conditions-grid" aria-label="Official conditions nearby">
+        <article class="air-card" id="air-card" data-level="unknown">
+          <small>AIR QUALITY · AQHI</small>
+          <div><b id="air-index">—</b><span><strong id="air-label">Checking air quality</strong><em id="air-copy">Nearest observed AQHI station.</em></span></div>
+        </article>
+        <button class="alerts-card" id="alerts-open" type="button" data-state="clear" aria-haspopup="dialog">
+          <small>ENVIRONMENT CANADA ALERTS</small>
+          <b id="alerts-count">Checking</b>
+          <span>Warnings, watches and statements near this point</span>
+        </button>
+      </section>
+
+      <details class="advanced-section">
+        <summary><span><small>MORE DETAIL</small><b>Compare the forecasts</b></span><i>＋</i></summary>
+        <p>The Canadian forecast counts most here. The others are used to check whether the rain is likely to be real.</p>
+        <div class="constellation-grid" id="constellation-grid"></div>
+      </details>
+
+      <footer class="deck-footer">
+        <span><b>Measured</b> ECCC radar</span>
+        <span><b>Predicted</b> official extrapolation</span>
+        <span><b>Guidance</b> HRDPS + point consensus</span>
+        <a href="ATTRIBUTION.md">Sources ↗</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="https://ko-fi.com/rbt4dev" rel="noopener">Support SkyMap ↗</a>
+        <span class="version-label">SkyMap <b id="version-label">40.1.0</b></span>
+      </footer>
+      <p class="official-note">Independent and not affiliated with the Government of Canada. Weather data can be delayed or unavailable. Follow official alerts and emergency instructions.</p>
+    </section>
+  </main>
+
+  <dialog class="place-dialog" id="place-dialog">
+    <form method="dialog">
+      <header><span><small>MOVE THE PINPOINT</small><b>Where should SkyMap watch?</b></span><button value="cancel" aria-label="Close">×</button></header>
+      <label class="place-search-box"><span aria-hidden="true">⌕</span><input id="place-search" type="search" autocomplete="off" placeholder="Search city, neighbourhood, or place"></label>
+      <button class="dialog-location" id="dialog-locate" type="button"><span>◎</span><b>Use my exact location</b><small>Best for rain timing where you are now</small></button>
+      <div class="search-results" id="search-results"></div>
+      <div class="quick-section"><small>QUICK PLACES</small><div class="quick-places" id="quick-places"></div></div>
+      <p class="map-tip">You can also close this and tap anywhere on the map to move the pinpoint.</p>
+    </form>
+  </dialog>
+
+  <dialog class="place-dialog visit-dialog" id="visit-dialog" aria-labelledby="visit-dialog-title">
+    <form method="dialog">
+      <header><span><small>VISIT CHECK</small><b id="visit-dialog-title">Will rain reach your plans?</b></span><button value="cancel" aria-label="Close">×</button></header>
+
+      <section id="visit-form" class="visit-form">
+        <button class="visit-place" id="visit-place-button" type="button"><small>DESTINATION</small><b id="visit-place-name">Choose a place</b><i>Change ↗</i></button>
+        <div class="visit-date-strip" id="visit-date-strip" role="group" aria-label="Visit day"></div>
+        <div class="visit-times">
+          <div class="visit-time"><small id="visit-arrive-label">ARRIVE</small>
+            <div><button type="button" data-visit-adjust="start:-30" aria-label="Arrive 30 minutes earlier">−</button><b id="visit-start-time" aria-labelledby="visit-arrive-label">—</b><button type="button" data-visit-adjust="start:30" aria-label="Arrive 30 minutes later">+</button></div>
+          </div>
+          <div class="visit-time"><small id="visit-leave-label">LEAVE</small>
+            <div><button type="button" data-visit-adjust="end:-30" aria-label="Leave 30 minutes earlier">−</button><b id="visit-end-time" aria-labelledby="visit-leave-label">—</b><button type="button" data-visit-adjust="end:30" aria-label="Leave 30 minutes later">+</button></div>
+          </div>
+        </div>
+        <div class="visit-durations" role="group" aria-label="Visit length">
+          <button type="button" data-visit-duration="60">1 h</button>
+          <button type="button" data-visit-duration="120">2 h</button>
+          <button type="button" data-visit-duration="180">3 h</button>
+          <button type="button" data-visit-duration="240">4 h</button>
+        </div>
+        <button class="primary-action wide" id="visit-check-action" type="button">Check this time window</button>
+        <p class="map-tip">Checks measured radar, the official radar nowcast, HRDPS 2.5 km, the REPS ensemble and SkyMap's forecast-family blend for exactly this window.</p>
+      </section>
+
+      <section id="visit-result" class="visit-result" hidden data-risk="pending" aria-live="polite">
+        <small id="visit-result-kicker">VISIT</small>
+        <h2 id="visit-result-title">Checking your exact window</h2>
+        <p id="visit-result-copy"></p>
+        <div class="visit-likelihood">
+          <span><small>RAIN</small><b id="visit-likelihood-value">—</b></span>
+          <div><strong id="visit-likelihood-label">Resolving</strong><div class="visit-meter"><i id="visit-likelihood-meter"></i></div><em id="visit-likelihood-source"></em></div>
+        </div>
+        <div class="visit-window-track" id="visit-window-track" aria-label="Rain through your visit window"></div>
+        <div class="visit-facts">
+          <span><small>WHEN</small><b id="visit-arrival-fact">—</b></span>
+          <span><small>PEAK</small><b id="visit-peak-fact">—</b></span>
+          <span><small>RAIN AREA</small><b id="visit-band-fact">—</b></span>
+          <span><small>CONFIDENCE</small><b id="visit-confidence-fact">—</b></span>
+        </div>
+        <p class="visit-evidence" id="visit-evidence"></p>
+        <div class="visit-actions">
+          <button class="primary-action" id="visit-share-image" type="button">Share large image</button>
+          <button class="secondary-action" id="visit-share-motion" type="button">Share short GIF</button>
+          <button class="secondary-action" id="visit-map-action" type="button">Show on map</button>
+          <button class="secondary-action" id="visit-edit-action" type="button">Change time</button>
+        </div>
+      </section>
+    </form>
+  </dialog>
+
+  <dialog class="place-dialog alerts-dialog" id="alerts-dialog" aria-labelledby="alerts-title">
+    <form method="dialog">
+      <header><span><small>ENVIRONMENT CANADA</small><b id="alerts-title">Alerts near this point</b></span><button value="cancel" aria-label="Close">×</button></header>
+      <div class="alert-list" id="alert-list"><article><h3>Checking</h3><p>Reading active bulletins near this point.</p></article></div>
+      <p class="map-tip">SkyMap shows official bulletins as published. Follow Environment Canada and local emergency instructions.</p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="vendor/leaflet.js"></script>
+  <script src="native.js"></script>
+  <script src="conditions.js"></script>
+  <script src="visit.js"></script>
+  <script src="forecast-intelligence-25.js" data-phase="capture"></script>
+  <script src="accuracy-engine.js"></script>
+  <script src="forecast-intelligence-25.js" data-phase="augment"></script>
+  <script src="evidence-router.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

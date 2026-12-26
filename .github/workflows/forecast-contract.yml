@@ -1,0 +1,67 @@
+name: SkyMap forecast truth contract
+
+on:
+  pull_request:
+    paths:
+      - 'app/accuracy-engine.js'
+      - 'app/forecast-intelligence-25.js'
+      - 'app/evidence-router.js'
+      - 'app/app.js'
+      - 'scripts/check-forecast-contract.mjs'
+      - 'scripts/check-evidence-router.mjs'
+      - 'scripts/check-progressive-fast-path.mjs'
+      - 'scripts/check-forecast-court.mjs'
+      - '.github/workflows/forecast-contract.yml'
+      - 'verification/FORECAST-CONTRACT.md'
+      - 'verification/EVIDENCE-ROUTER.md'
+      - 'verification/PERFORMANCE-CONTRACT.md'
+      - 'verification/FORECAST-COURT.md'
+      - 'verification/PERSONAL-FORECAST-EVIDENCE.md'
+  push:
+    branches: [main]
+    paths:
+      - 'app/accuracy-engine.js'
+      - 'app/forecast-intelligence-25.js'
+      - 'app/evidence-router.js'
+      - 'app/app.js'
+      - 'scripts/check-forecast-contract.mjs'
+      - 'scripts/check-evidence-router.mjs'
+      - 'scripts/check-progressive-fast-path.mjs'
+      - 'scripts/check-forecast-court.mjs'
+      - '.github/workflows/forecast-contract.yml'
+      - 'verification/FORECAST-CONTRACT.md'
+      - 'verification/EVIDENCE-ROUTER.md'
+      - 'verification/PERFORMANCE-CONTRACT.md'
+      - 'verification/FORECAST-COURT.md'
+      - 'verification/PERSONAL-FORECAST-EVIDENCE.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forecast-truth-contract-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Validate live forecast engine contract
+        run: |
+          node --check app/accuracy-engine.js
+          node --check app/forecast-intelligence-25.js
+          node --check app/evidence-router.js
+          node --check app/app.js
+          node --check scripts/check-forecast-contract.mjs
+          node --check scripts/check-evidence-router.mjs
+          node --check scripts/check-progressive-fast-path.mjs
+          node --check scripts/check-forecast-court.mjs
+          node scripts/check-forecast-contract.mjs
+          node scripts/check-evidence-router.mjs
+          node scripts/check-progressive-fast-path.mjs
+          node scripts/check-forecast-court.mjs
