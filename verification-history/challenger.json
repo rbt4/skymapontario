@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-26T13:47:53.257Z",
+  "mode": "shadow-only",
+  "approved": false,
+  "reason": "Historical evidence is ready for the sealed champion-vs-challenger Court; no production weight change is allowed without a passing prospective verdict and explicit code release.",
+  "currentRegime": {
+    "asOf": "2026-12-23",
+    "pna": "positive",
+    "nao": "positive",
+    "ao": "neutral",
+    "enso": "el-nino",
+    "mjo": "quiet"
+  },
+  "baselineWeights": {
+    "gem": 0.38,
+    "ifs": 0.27,
+    "gfs": 0.19,
+    "aifs": 0.16
+  },
+  "proposedByLead": {
+    "24": {
+      "gem": {
+        "weight": 0.3848,
+        "samples": 44813,
+        "skill": 0.4372,
+        "supported": true,
+        "frozen": false
+      },
+      "ifs": {
+        "weight": 0.2702,
+        "samples": 44037,
+        "skill": 0.4172,
+        "supported": true,
+        "frozen": false
+      },
+      "gfs": {
+        "weight": 0.1849,
+        "samples": 44717,
+        "skill": 0.3706,
+        "supported": true,
+        "frozen": false
+      },
+      "aifs": {
+        "weight": 0.16,
+        "samples": 27193,
+        "skill": 0.4159,
+        "supported": true,
+        "frozen": false
+      }
+    },
+    "48": {
+      "gem": {
+        "weight": 0.383,
+        "samples": 44766,
+        "skill": 0.3983,
+        "supported": true,
+        "frozen": false
+      },
+      "ifs": {
+        "weight": 0.2678,
+        "samples": 43993,
+        "skill": 0.3681,
+        "supported": true,
+        "frozen": false
+      },
+      "gfs": {
+        "weight": 0.1892,
+        "samples": 44670,
+        "skill": 0.3763,
+        "supported": true,
+        "frozen": false
+      },
+      "aifs": {
+        "weight": 0.16,
+        "samples": 27146,
+        "skill": 0.3838,
+        "supported": true,
+        "frozen": false
+      }
+    },
+    "72": {
+      "gem": {
+        "weight": 0.3829,
+        "samples": 44491,
+        "skill": 0.3626,
+        "supported": true,
+        "frozen": false
+      },
+      "ifs": {
+        "weight": 0.2674,
+        "samples": 43949,
+        "skill": 0.327,
+        "supported": true,
+        "frozen": false
+      },
+      "gfs": {
+        "weight": 0.1892,
+        "samples": 44623,
+        "skill": 0.3382,
+        "supported": true,
+        "frozen": false
+      },
+      "aifs": {
+        "weight": 0.1604,
+        "samples": 27099,
+        "skill": 0.3523,
+        "supported": true,
+        "frozen": false
+      }
+    }
+  },
+  "guardrails": {
+    "maxRelativeWeightShift": "18%",
+    "minimumEvidenceBeforeReview": 500,
+    "minimumSupportedModels": 3,
+    "unsupportedSources": "frozen at champion weight",
+    "activationRequires": "passing sealed out-of-sample Court plus explicit code release"
+  }
+}
