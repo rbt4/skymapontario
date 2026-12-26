@@ -167,7 +167,7 @@ jobs:
           cp "release/${SKYMAP_APK}" release/SkyMap-Ontario-latest.apk
           cp "release/${SKYMAP_APK}.sha256" release/SkyMap-Ontario-latest.apk.sha256
           cp index.html privacy.html version.json _site/
-          cp assets/site.css assets/site.js _site/assets/
+          cp assets/site.css assets/site.js assets/share.jpg _site/assets/
           cp -a app/. _site/app/
           cp "release/${SKYMAP_APK}" "release/${SKYMAP_APK}.sha256" release/SkyMap-Ontario-latest.apk release/SkyMap-Ontario-latest.apk.sha256 _site/download/
           node - <<'NODE'

@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://tile.openstreetmap.org https://geo.weather.gc.ca; connect-src 'self' https://appassets.androidplatform.net https://geo.weather.gc.ca https://api.weather.gc.ca https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'">
   <title>SkyMap Ontario — Will it rain on your plans?</title>
-  <meta name="description" content="A living Ontario weather map centred on your exact point: measured radar, official nowcast and HRDPS guidance in one timeline, seven-day rain timing, visit checks you can share, alerts and air quality.">
+  <meta name="description" content="Will it rain while you're there? Live radar and four forecasts for any place in Ontario, with a visit check you can share.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="vendor/leaflet.css">
@@ -183,11 +183,11 @@
       <footer class="deck-footer">
         <span><b>Measured</b> ECCC radar</span>
         <span><b>Predicted</b> official extrapolation</span>
-        <span><b>Guidance</b> HRDPS + point consensus</span>
+        <span><b>Forecast</b> Environment Canada + four models</span>
         <a href="ATTRIBUTION.md">Sources ↗</a>
         <a href="../privacy.html">Privacy</a>
         <a href="https://ko-fi.com/rbt4dev" rel="noopener">Support SkyMap ↗</a>
-        <span class="version-label">SkyMap <b id="version-label">40.1.0</b></span>
+        <span class="version-label">SkyMap <b id="version-label">40.1.1</b></span>
       </footer>
       <p class="official-note">Independent and not affiliated with the Government of Canada. Weather data can be delayed or unavailable. Follow official alerts and emergency instructions.</p>
     </section>
@@ -226,7 +226,7 @@
           <button type="button" data-visit-duration="240">4 h</button>
         </div>
         <button class="primary-action wide" id="visit-check-action" type="button">Check this time window</button>
-        <p class="map-tip">Checks measured radar, the official radar nowcast, HRDPS 2.5 km, the REPS ensemble and SkyMap's forecast-family blend for exactly this window.</p>
+        <p class="map-tip">Checks live radar and every forecast for exactly these hours.</p>
       </section>
 
       <section id="visit-result" class="visit-result" hidden data-risk="pending" aria-live="polite">

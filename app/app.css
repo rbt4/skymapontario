@@ -80,3 +80,17 @@ body:not([data-mode="rain"]):not([data-mode="storm"]) .time-controller,body:not(
 @media(max-width:720px){.layer-rail{top:3.9rem}.alert-banner{top:7.1rem}}
 .visit-form[hidden],.visit-result[hidden]{display:none}
 @media(max-width:460px){.play-button b{display:none}}
+
+/* Phones: the answer on one line, then when it starts and its main hours. */
+@media(max-width:720px){
+  .forecast-rail{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto}
+  .rail-status{grid-row:1;grid-column:1/3}
+  .trust-button{grid-row:1;grid-column:3}
+  .rail-moment:nth-of-type(4){display:grid}
+  .rail-status b{font-size:.95rem}
+  .rail-moment small{letter-spacing:.06em}
+  .rail-moment b,.trust-button b{font-size:.78rem}
+  .intensity-key b{display:block}
+  .intensity-key{gap:.1rem;padding:.3rem}
+  .jump-controls button{min-height:32px}
+}
