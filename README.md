@@ -44,7 +44,7 @@ To build the Android app (JDK 17, Android SDK 35): `./gradlew :android-app:assem
 | `android/` | The Android app around the same web code, with background refresh and updates |
 | `scripts/`, `verification/` | Checks, and the jobs that score each forecast against what really fell |
 
-More: [fixing a failed build](BUILD_RECOVERY.md) · [Android signing](docs/RELEASE_SIGNING.md) · [how forecasts are scored](verification/README.md) · [data sources](app/ATTRIBUTION.md) · [third-party notices](docs/THIRD_PARTY_NOTICES.md)
+More: [fixing a failed build](docs/BUILD_RECOVERY.md) · [Android signing](docs/RELEASE_SIGNING.md) · [how forecasts are scored](verification/README.md) · [data sources](app/ATTRIBUTION.md) · [third-party notices](docs/THIRD_PARTY_NOTICES.md)
 
 The Android signing key is public on purpose, so anyone can build an update. It keeps updates working, but it does not prove who made an APK. Download only from the links above.
 
