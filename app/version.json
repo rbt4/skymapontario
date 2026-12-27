@@ -1,7 +1,7 @@
 {
   "product": "SkyMap Ontario",
-  "version": "40.1.1",
-  "versionCode": 40101,
+  "version": "40.1.2",
+  "versionCode": 40102,
   "releaseName": "Convergence",
   "channel": "stable",
   "apkBaseName": "SkyMap-Ontario"

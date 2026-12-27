@@ -52,4 +52,4 @@ The Android signing key is public on purpose, so anyone can build an update. It 
 
 [MIT](LICENSE). Third-party components keep their own licenses.
 
-If you like it, you can [buy it a coffee on Ko-fi](https://ko-fi.com/rbt4dev).
+If you like it, [star it on GitHub](https://github.com/rbt4/skymapontario). It helps other people find it.

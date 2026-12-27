@@ -52,7 +52,7 @@ assert(!`${site}${siteJs}${app}${appJs}`.includes('basemaps.cartocdn.com'), 'CAR
 assert(site.includes('https://server.arcgisonline.com') && app.includes('https://server.arcgisonline.com') && app.includes('https://tile.openstreetmap.org'), 'CSP blocks the keyless basemaps');
 assert(privacy.includes('Shared visit cards') && privacy.includes('does not upload the generated file'), 'Generated-share privacy behaviour is not disclosed');
 assert(!site.includes('<iframe'), 'Landing page must not embed the full app');
-assert((site.match(/ko-fi\.com\/rbt4dev/g) || []).length >= 3, 'Ko-fi support must remain visible');
+assert(site.includes('<b>Star SkyMap on GitHub</b>') && !/ko-?fi/i.test(`${site}${app}${privacy}`), 'Support must point to GitHub stars, not Ko-fi');
 assert(site.includes('data-apk'), 'Public APK link is missing');
 assert(siteCss.length < 30000, 'Landing CSS has become bloated');
 assert(siteJs.length < 16000, 'Landing JavaScript has become bloated');
