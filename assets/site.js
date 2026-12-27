@@ -357,6 +357,7 @@
     state.marker = L.marker([state.place.lat, state.place.lon], {
       icon: markerIcon(),
       interactive: false,
+      keyboard: false,
       zIndexOffset: 1000
     }).addTo(state.map);
     void setMode('rain');

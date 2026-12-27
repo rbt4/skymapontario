@@ -1,0 +1,26 @@
+name: Report a problem
+description: A wrong forecast, or something that does not work
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public, so please leave out names, addresses and anything else private.
+  - type: input
+    id: device
+    attributes:
+      label: "Device"
+      placeholder: "Android app, or browser and device"
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: "City and time, if it is about a forecast"
+      placeholder: "Ottawa, Tuesday 3 p.m."
+    validations:
+      required: false
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened, and what did you expect?"
+    validations:
+      required: true

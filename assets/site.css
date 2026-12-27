@@ -251,6 +251,15 @@ img { max-width: 100% }
   background: var(--future);
   box-shadow: 0 0 0 5px rgba(214, 247, 124, .08), 0 0 15px rgba(214, 247, 124, .6);
 }
+.hero-copy { position: relative }
+.hero-copy::before {
+  position: absolute;
+  z-index: -1;
+  inset: -46px -70px -40px -60px;
+  background: radial-gradient(closest-side, rgba(4, 10, 18, .9) 0, rgba(4, 10, 18, .8) 62%, transparent 100%);
+  content: "";
+  pointer-events: none;
+}
 .hero-copy h1 {
   max-width: 720px;
   margin: 21px 0 18px;

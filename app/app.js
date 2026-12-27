@@ -367,7 +367,7 @@
   }
   function cycleSpeed() {
     state.speedIndex=(state.speedIndex+1)%SPEEDS.length;
-    text('#speed-button',`${SPEEDS[state.speedIndex]}×`);
+    text('#speed-button',`${SPEEDS[state.speedIndex]}×`); $('#speed-button').setAttribute('aria-label',`${SPEEDS[state.speedIndex]}× playback speed, change`);
     if(state.playing)scheduleNextFrame(80);
   }
   function jumpTo(value) {
@@ -824,11 +824,11 @@
     if(!fromMap)state.map.flyTo([state.place.lat,state.place.lon],state.place.zoom||10,{duration:.7}); else state.map.panTo([state.place.lat,state.place.lon],{animate:true,duration:.45});
     closePlaceDialog(); stop(); await refreshAll();
   }
-  function useLocation() {
+  function useLocation({quiet=false}={}) {
     if(!navigator.geolocation){showToast('Location is not supported by this browser.');return;}
     text('#place-name','Finding your exact point…');
     navigator.geolocation.getCurrentPosition(position=>setPlace({name:'My location',lat:position.coords.latitude,lon:position.coords.longitude,zoom:12}),error=>{
-      text('#place-name',state.place.name); showToast(error.code===1?'Location permission was not granted.':'Could not resolve your location.');
+      text('#place-name',state.place.name); if(!quiet)showToast(error.code===1?'Location permission was not granted.':'Could not resolve your location.');
     },{enableHighAccuracy:true,timeout:12000,maximumAge:90000});
   }
 
@@ -852,7 +852,7 @@
     }catch(_){wrap.innerHTML='<div class="rainline-loading">Place search is temporarily unavailable.</div>';}
   }
   function toggleEvidence(open) {
-    const drawer=$('#evidence-drawer'); const next=open??!drawer.classList.contains('open'); drawer.classList.toggle('open',next); drawer.setAttribute('aria-hidden',String(!next));
+    const drawer=$('#evidence-drawer'); const next=open??!drawer.classList.contains('open'); drawer.classList.toggle('open',next); drawer.setAttribute('aria-hidden',String(!next)); drawer.inert=!next;
     $('#why-button').setAttribute('aria-expanded',String(next)); $('#why-button span').textContent=next?'−':'＋';
   }
 
@@ -901,7 +901,7 @@
     emit('ready',{place:{...state.place}});
     if('serviceWorker' in navigator&&!IS_NATIVE&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
     await refreshAll();
-    if(!localStorage.getItem('skymap.lab.locationAsked')&&navigator.geolocation){try{localStorage.setItem('skymap.lab.locationAsked','1');useLocation();}catch(_){} }
+    if(!localStorage.getItem('skymap.lab.locationAsked')&&navigator.geolocation){try{localStorage.setItem('skymap.lab.locationAsked','1');useLocation({quiet:true});}catch(_){} }
     setInterval(()=>{if(!document.hidden)refreshAll({forceLive:true});},30*60*1000);
   }
 
