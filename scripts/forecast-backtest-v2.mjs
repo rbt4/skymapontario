@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {stationRange,inUtcWindow,alignTruthClock} from './lib/station-truth.mjs';
 
 const ECCC = 'https://api.weather.gc.ca';
 const GEOMET = 'https://geo.weather.gc.ca/geomet';
@@ -166,9 +167,9 @@ async function geometPoint(layer,style,dimension,loc,target,stepHours=1){
   return extractFeatureValue(data);
 }
 async function loadState(){
-  try { const s=JSON.parse(await fs.readFile(STATE_PATH,'utf8')); return s.version===VERSION?s:null; } catch { return null; }
+  try { const s=JSON.parse(await fs.readFile(STATE_PATH,'utf8')); return s.version===VERSION?alignTruthClock(s,{}):null; } catch { return null; }
 }
-function freshState(){return {version:VERSION,createdAt:iso(Date.now()),updatedAt:null,pending:[],metrics:{},runs:0,lastRun:null};}
+function freshState(){return alignTruthClock({version:VERSION,createdAt:iso(Date.now()),updatedAt:null,pending:[],metrics:{},runs:0,lastRun:null},{});}
 function metricKey(source,lead){return `${source}|${lead}`;}
 function emptyMetric(source,lead){return {source,lead,samples:0,hits:0,misses:0,falseAlarms:0,correctDry:0,brierSum:0,brierN:0,amountAbsSum:0,amountN:0};}
 function score(metric,pred,truth){
@@ -186,11 +187,11 @@ function summarise(m){
 }
 async function climateTruth(loc,validAt,windowHours=1){
   const start=validAt-(windowHours-1)*3600000-45*60000, end=validAt+45*60000, d=.7;
-  const q=new URLSearchParams({f:'json',bbox:`${loc.lon-d},${loc.lat-d},${loc.lon+d},${loc.lat+d}`,datetime:`${iso(start)}/${iso(end)}`,limit:'250'});
+  const q=new URLSearchParams({f:'json',bbox:`${loc.lon-d},${loc.lat-d},${loc.lon+d},${loc.lat+d}`,datetime:stationRange(start,end),limit:'2000'});
   const data=await fetchJson(`${ECCC}/collections/climate-hourly/items?${q}`,2);
   const groups=new Map();
   for(const f of data.features||[]){
-    const p=f.properties||{}, coords=f.geometry?.coordinates; if(!Array.isArray(coords))continue;
+    const p=f.properties||{}, coords=f.geometry?.coordinates; if(!Array.isArray(coords)||!inUtcWindow(p,start,end))continue;
     const mm=finite(p.PRECIP_AMOUNT), desc=String(p.WEATHER_ENG_DESC||'');
     const hasDescription=desc&&desc.toUpperCase()!=='NA';
     if(mm==null&&!hasDescription)continue;
@@ -262,7 +263,7 @@ function publicPayload(state){
       const rank=x=>x.samples<20?-1:(x.brier!=null?1-x.brier:(x.csi??0)); return rank(b)-rank(a);
     });
   }
-  return {schema:2,generatedAt:state.updatedAt,runs:state.runs,pending:state.pending.length,locations:LOCATIONS.map(({id,name})=>({id,name})),leads:LEADS,note:'Experimental verification. Missing forecast/observation values are excluded rather than coerced to dry weather. Rankings are withheld until a source/lead pair has at least 20 verified samples.',byLead};
+  return {schema:2,generatedAt:state.updatedAt,runs:state.runs,pending:state.pending.length,truthClock:state.truthClock||null,locations:LOCATIONS.map(({id,name})=>({id,name})),leads:LEADS,note:'Experimental verification. Missing forecast/observation values are excluded rather than coerced to dry weather. Rankings are withheld until a source/lead pair has at least 20 verified samples.',byLead};
 }
 function report(publicData, verified, added){
   const lines=['# SkyMap Forecast Verification','',`Updated: ${publicData.generatedAt}`,`Runs: ${publicData.runs} · verified this run: ${verified} · predictions added: ${added} · pending: ${publicData.pending}`,''];

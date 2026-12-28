@@ -11,6 +11,7 @@ on:
       - 'scripts/forecast-history-smoke.mjs'
       - 'scripts/forecast-context.mjs'
       - 'scripts/forecast-regime-skill.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-history.yml'
       - 'verification/HISTORICAL-INTELLIGENCE.md'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - 'scripts/forecast-history-smoke.mjs'
       - 'scripts/forecast-context.mjs'
       - 'scripts/forecast-regime-skill.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-history.yml'
       - 'verification/HISTORICAL-INTELLIGENCE.md'
 
@@ -43,6 +45,7 @@ jobs:
           node --check scripts/forecast-history-smoke.mjs
           node --check scripts/forecast-context.mjs
           node --check scripts/forecast-regime-skill.mjs
+          node scripts/check-station-truth.mjs
           node scripts/forecast-history-backfill-v2.mjs --self-test
           node scripts/forecast-regime-skill.mjs --self-test
       - name: Live end-to-end historical smoke test

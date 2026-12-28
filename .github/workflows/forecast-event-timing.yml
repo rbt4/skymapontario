@@ -8,11 +8,13 @@ on:
     branches: [main]
     paths:
       - 'scripts/forecast-event-timing.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-event-timing.yml'
       - 'verification/EVENT-TIMING.md'
   pull_request:
     paths:
       - 'scripts/forecast-event-timing.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-event-timing.yml'
       - 'verification/EVENT-TIMING.md'
 
@@ -34,6 +36,7 @@ jobs:
       - name: Validate event-object verifier
         run: |
           node --check scripts/forecast-event-timing.mjs
+          node scripts/check-station-truth.mjs
           node scripts/forecast-event-timing.mjs --self-test
       - name: Live six-source event snapshot smoke
         if: github.event_name == 'pull_request'

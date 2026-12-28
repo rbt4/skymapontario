@@ -8,11 +8,15 @@ on:
     branches: [main]
     paths:
       - 'scripts/forecast-reliability.mjs'
+      - 'scripts/lib/station-truth.mjs'
+      - 'app/evidence-router.js'
       - '.github/workflows/forecast-reliability.yml'
       - 'verification/PROBABILITY-RELIABILITY.md'
   pull_request:
     paths:
       - 'scripts/forecast-reliability.mjs'
+      - 'scripts/lib/station-truth.mjs'
+      - 'app/evidence-router.js'
       - '.github/workflows/forecast-reliability.yml'
       - 'verification/PROBABILITY-RELIABILITY.md'
 
@@ -34,6 +38,7 @@ jobs:
       - name: Validate reliability and monotonic calibration math
         run: |
           node --check scripts/forecast-reliability.mjs
+          node scripts/check-station-truth.mjs
           node scripts/forecast-reliability.mjs --self-test
       - name: Live four-family probability seal
         if: github.event_name == 'pull_request'

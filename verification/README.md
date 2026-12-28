@@ -53,3 +53,11 @@ Rankings are withheld until a source/lead pair has at least 20 verified samples.
 The generated data lives on the `forecast-data` branch rather than `main`. Each run force-replaces that branch with a single commit containing the bounded current state, compact public metrics, and a Markdown report. This avoids triggering the production application build every six hours and prevents years of verification snapshots from bloating Git history.
 
 The production forecast engine does **not** automatically consume these scores yet. That is deliberate: the benchmark needs enough observations before it should be allowed to tune shared forecast weights.
+
+## Observation clock (December 2026 correction)
+
+The ECCC `climate-hourly` service filters by local standard time even when a request says UTC. Until 28 December 2026 five prospective scorers read observations with that filter; four of them compared forecasts with the hour about five hours later. All observation reads now go through `scripts/lib/station-truth.mjs`, which keeps only rows whose `UTC_DATE` matches the forecast hour.
+
+Scores collected before the correction are kept in each state file under `retiredEvidence` and are not mixed with new scores. Forecasts that were already sealed are kept and scored at the correct hour. `scripts/check-station-truth.mjs` guards the rule, and `scripts/check-collector-health.mjs` runs daily to report collectors that stop or get stuck.
+
+Historical scores for Toronto and Hamilton collected before the correction used a station about 50 km away.

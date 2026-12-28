@@ -8,11 +8,13 @@ on:
     branches: [main]
     paths:
       - 'scripts/forecast-court.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-court.yml'
       - 'verification/FORECAST-COURT.md'
   pull_request:
     paths:
       - 'scripts/forecast-court.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-court.yml'
       - 'verification/FORECAST-COURT.md'
 
@@ -34,6 +36,7 @@ jobs:
       - name: Validate promotion court
         run: |
           node --check scripts/forecast-court.mjs
+          node scripts/check-station-truth.mjs
           node scripts/forecast-court.mjs --self-test
       - name: Live sealed-forecast smoke test
         if: github.event_name == 'pull_request'

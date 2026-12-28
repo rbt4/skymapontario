@@ -9,12 +9,14 @@ on:
     paths:
       - 'scripts/forecast-backtest-v2.mjs'
       - 'scripts/forecast-weathernext-verifier.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-backtest.yml'
       - 'verification/README.md'
   pull_request:
     paths:
       - 'scripts/forecast-backtest-v2.mjs'
       - 'scripts/forecast-weathernext-verifier.mjs'
+      - 'scripts/lib/station-truth.mjs'
       - '.github/workflows/forecast-backtest.yml'
       - 'verification/README.md'
 
@@ -37,6 +39,7 @@ jobs:
         run: |
           node --check scripts/forecast-backtest-v2.mjs
           node --check scripts/forecast-weathernext-verifier.mjs
+          node scripts/check-station-truth.mjs
           node scripts/forecast-backtest-v2.mjs --self-test
           node scripts/forecast-weathernext-verifier.mjs --self-test
 

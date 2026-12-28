@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {stationRange,inUtcWindow} from './lib/station-truth.mjs';
 
 const ECCC='https://api.weather.gc.ca';
 const PREVIOUS='https://previous-runs-api.open-meteo.com/v1/forecast';
@@ -9,7 +10,7 @@ const REPORT_PATH='verification-history/report.md';
 
 const VERSION=2;
 const FORECAST_START='2024-01-01';
-const REGIME_START='2022-01-01';
+const REGIME_START='2024-02-03'; // first day the archive holds upper-air fields
 const SOURCE_CHUNK_DAYS=Number(process.env.HISTORY_SOURCE_CHUNK_DAYS||21);
 const REGIME_CHUNK_DAYS=Number(process.env.HISTORY_REGIME_CHUNK_DAYS||28);
 const SAFE_LAG_DAYS=8;
@@ -92,7 +93,7 @@ function chunkFrom(cursor,days){
   const safeEnd=startOfDay(Date.now()-SAFE_LAG_DAYS*DAY);
   if(start>safeEnd)return null;
   const end=Math.min(start+(days-1)*DAY,safeEnd);
-  return{startMs:start,endMs:end,start:dateOnly(start),end:dateOnly(end),next:dateOnly(end+DAY),days:Math.round((end-start)/DAY)+1};
+  return{startMs:start,endMs:end+DAY-3600000,start:dateOnly(start),end:dateOnly(end),next:dateOnly(end+DAY),days:Math.round((end-start)/DAY)+1};
 }
 function normaliseMulti(data,count){
   if(Array.isArray(data))return data;
@@ -144,7 +145,7 @@ function regimeUrl(start,end){
 
 async function stationCandidates(loc,start,end){
   const d=1.25;
-  const q=new URLSearchParams({f:'json',bbox:`${loc.lon-d},${loc.lat-d},${loc.lon+d},${loc.lat+d}`,limit:'500'});
+  const q=new URLSearchParams({f:'json',bbox:`${loc.lon-d},${loc.lat-d},${loc.lon+d},${loc.lat+d}`,limit:'5000'});
   const data=await fetchJson(`${ECCC}/collections/climate-stations/items?${q}`,2,30000);
   const startMs=new Date(`${start}T00:00:00Z`).getTime(),endMs=new Date(`${end}T23:59:59Z`).getTime(),out=[];
   for(const f of data.features||[]){
@@ -158,12 +159,12 @@ async function stationCandidates(loc,start,end){
   return out.sort((a,b)=>a.distanceKm-b.distanceKm).slice(0,10);
 }
 async function stationHours(station,start,end){
-  const out=new Map();let offset=0;
+  const out=new Map(),startMs=utcMs(`${start}T00:00:00Z`),endMs=utcMs(`${end}T23:59:59Z`);let offset=0;
   while(true){
-    const q=new URLSearchParams({f:'json',CLIMATE_IDENTIFIER:station.id,datetime:`${start}T00:00:00Z/${end}T23:59:59Z`,limit:'10000',offset:String(offset)});
+    const q=new URLSearchParams({f:'json',CLIMATE_IDENTIFIER:station.id,datetime:stationRange(startMs,endMs),limit:'10000',offset:String(offset)});
     const data=await fetchJson(`${ECCC}/collections/climate-hourly/items?${q}`,2,30000);
     for(const f of data.features||[]){
-      const p=f.properties||{},ms=utcMs(p.UTC_DATE);if(ms==null)continue;
+      const p=f.properties||{},ms=utcMs(p.UTC_DATE);if(ms==null||!inUtcWindow(p,startMs,endMs))continue;
       const mm=finite(p.PRECIP_AMOUNT),desc=String(p.WEATHER_ENG_DESC||'');
       const hasWeather=desc&&desc.toUpperCase()!=='NA';
       if(mm==null&&!hasWeather)continue;
@@ -297,6 +298,11 @@ async function processRegime(state,truthCache){
   let payloads;
   try{payloads=normaliseMulti(await fetchJson(regimeUrl(chunk.start,chunk.end),3,45000),SENTINELS.length);}
   catch(e){cov.failures++;cov.lastError=String(e.message||e);return{status:'retry',error:cov.lastError,added:0};}
+  if(!payloads.some(d=>REGIME_FIELDS.some(key=>(d?.hourly?.[key]||[]).some(v=>finite(v)!=null)))){
+    cov.emptyChunks++;cov.successChunks++;cov.lastSuccess=iso(Date.now());cov.lastError=null;
+    state.regimeCursor=chunk.next;
+    return{status:'empty-archive',added:0,chunk};
+  }
   const truthKey=`${chunk.start}|${chunk.end}`;
   if(!truthCache.has(truthKey))truthCache.set(truthKey,await loadTruthRange(state,chunk));
   const truthByLoc=truthCache.get(truthKey);
@@ -322,7 +328,7 @@ function freshState(){
   };
 }
 async function loadState(){
-  try{const state=JSON.parse(await fs.readFile(STATE_PATH,'utf8'));return state.version===VERSION?state:null;}catch{return null;}
+  try{const state=JSON.parse(await fs.readFile(STATE_PATH,'utf8'));if(state.version!==VERSION)return null;if(state.regimeCursor<REGIME_START)state.regimeCursor=REGIME_START;return state;}catch{return null;}
 }
 function publicPayload(state){
   const summaries=Object.values(state.metrics).map(summarise),overall=summaries.filter(x=>x.bucket==='all'),byLead={};
