@@ -2,7 +2,7 @@
    Shell only. Weather never comes from cache — a stale radar frame is worse
    than no radar frame, so every live source goes straight to the network. */
 
-const VERSION = '40.1.3';
+const VERSION = '40.2.0';
 const SHELL = `skymap-shell-${VERSION}`;
 
 const SHELL_FILES = [
@@ -14,6 +14,8 @@ const SHELL_FILES = [
   'visit.js',
   'forecast-intelligence-25.js',
   'accuracy-engine.js',
+  'learned-model.js',
+  'learned-blend.js',
   'evidence-router.js',
   'app.js',
   'icon.svg',

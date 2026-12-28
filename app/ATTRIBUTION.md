@@ -27,3 +27,7 @@ Additional official context in the app:
 - **ECCC AQHI observations** (`aqhi-observations-realtime`): the nearest observed Air Quality Health Index station.
 - **ECCC lightning density, RAQDPS wildfire smoke and HRDPS temperature:** optional map layers. They are single official images and are never presented as a radar loop.
 - **GIF export:** `gifenc` 1.0.3 under the MIT License. See `docs/THIRD_PARTY_NOTICES.md`.
+
+## Learned rain chance
+
+From one to three days ahead SkyMap also combines forecasts supplied through [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) from Environment and Climate Change Canada, ECMWF, NOAA/NCEP, Deutscher Wetterdienst (ICON), Météo-France, the UK Met Office and the Japan Meteorological Agency. The method was trained on their archived forecasts and on ECCC hourly station observations. The combined values are SkyMap's own and are not endorsed by these agencies.

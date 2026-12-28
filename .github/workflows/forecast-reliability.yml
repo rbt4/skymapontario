@@ -10,6 +10,9 @@ on:
       - 'scripts/forecast-reliability.mjs'
       - 'scripts/lib/station-truth.mjs'
       - 'app/evidence-router.js'
+      - 'app/learned-blend.js'
+      - 'app/learned-model.js'
+      - 'scripts/lib/learned-node.mjs'
       - '.github/workflows/forecast-reliability.yml'
       - 'verification/PROBABILITY-RELIABILITY.md'
   pull_request:
@@ -17,6 +20,9 @@ on:
       - 'scripts/forecast-reliability.mjs'
       - 'scripts/lib/station-truth.mjs'
       - 'app/evidence-router.js'
+      - 'app/learned-blend.js'
+      - 'app/learned-model.js'
+      - 'scripts/lib/learned-node.mjs'
       - '.github/workflows/forecast-reliability.yml'
       - 'verification/PROBABILITY-RELIABILITY.md'
 
@@ -39,6 +45,7 @@ jobs:
         run: |
           node --check scripts/forecast-reliability.mjs
           node scripts/check-station-truth.mjs
+          node scripts/check-learned-blend.mjs
           node scripts/forecast-reliability.mjs --self-test
       - name: Live four-family probability seal
         if: github.event_name == 'pull_request'

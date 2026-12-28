@@ -497,18 +497,27 @@
     for(let h=0;h<8*24;h++){const point=blendAt(new Date(now.getTime()+h*3600000));if(point)points.push(point);}
     state.consensus=points; state.personalDecision=points[0]?.calibration||null; state.events=identifyEvents(points); return points;
   }
+  // Learned chances are honest percentages with their own rain cutoff; the standard
+  // blend is a weighted vote that needs a higher one.
+  function callsRain(p) { const wet=finite(p?.wet); return wet!=null&&wet>=(p.learned?p.cut:42); }
+  function rainLevel(p) {
+    const wet=finite(p?.wet); if(wet==null)return 0;
+    const [faint,call,likely,strong]=p.learned?[p.cut/2,p.cut,Math.max(55,p.cut+15),75]:[25,42,62,80];
+    return wet>=strong?4:wet>=likely?3:wet>=call?2:wet>=faint?1:0;
+  }
   function identifyEvents(points) {
     const events=[]; let active=null;
     points.forEach((p,index)=>{
-      const wet=p.wet>=42||p.precip>=.11; const next=points[index+1];
+      const wet=callsRain(p)||(!p.learned&&p.precip>=.11); const next=points[index+1];
       if(wet&&!active)active={start:p.time,end:p.time,points:[p],peak:p};
       else if(wet&&active){active.end=p.time;active.points.push(p);if(p.precip>active.peak.precip)active.peak=p;}
-      else if(active){const gap=next&&next.wet>=42&&new Date(next.time)-new Date(p.time)<=2*3600000;if(!gap){events.push(finalizeEvent(active));active=null;}}
+      else if(active){const gap=next&&callsRain(next)&&new Date(next.time)-new Date(p.time)<=2*3600000;if(!gap){events.push(finalizeEvent(active));active=null;}}
     });
     if(active)events.push(finalizeEvent(active)); return events;
   }
   function finalizeEvent(event) {
     event.end=new Date(new Date(event.end).getTime()+3600000); event.maxWet=Math.max(...event.points.map(p=>p.wet)); event.meanWet=Math.round(event.points.reduce((s,p)=>s+p.wet,0)/event.points.length);
+    event.chance=event.points.every(p=>p.learned)?event.maxWet:null;
     const amounts=event.points.map(point=>finite(point.precip)).filter(value=>value!=null),snowChances=event.points.map(point=>finite(point.snow)).filter(value=>value!=null);
     event.total=amounts.length?amounts.reduce((sum,value)=>sum+value,0):null; event.snow=snowChances.length?Math.max(...snowChances):null; event.modelWindows=modelEventWindows(event.start,event.end); return event;
   }
@@ -523,15 +532,18 @@
   function eventConfidence(event) {
     if(!event)return {label:'No event',timing:'No window',state:'dry',support:0,spread:0,lead:Infinity};
     const lead=(event.start-Date.now())/3600000; const windows=event.modelWindows.filter(w=>w.wet&&w.start); const support=windows.reduce((s,w)=>s+(w.weight??w.model.weight),0); const starts=windows.map(w=>w.start.getTime()); const spread=starts.length>1?(Math.max(...starts)-Math.min(...starts))/3600000:12;
-    const eventLabel=support>=.82?'Very strong':support>=.64?'Strong':support>=.45?'Developing':'Watching';
+    const chance=finite(event.chance),strength=chance==null?support:chance>=75?.9:chance>=55?.7:chance>=40?.5:.3;
+    const eventLabel=strength>=.82?'Very strong':strength>=.64?'Strong':strength>=.45?'Developing':'Watching';
     const timing=lead<=3?'Radar handoff':spread<=2?'Narrowing':spread<=5?'Broad window':'Too early';
-    return {label:eventLabel,timing,state:support>=.64?'likely':'uncertain',support,spread,lead};
+    return {label:eventLabel,timing,state:strength>=.64?'likely':'uncertain',support,spread,lead};
   }
   function modelWetWindow(model) {
     const data=state.models.get(model.id); if(!data)return null; const now=Date.now(); const points=data.hourly.time.map(v=>pointAt(model,data,modelDate(data,v))).filter(p=>p&&p.time>=now-3600000); const scorable=points.filter(point=>point.wetKnown); if(!scorable.length)return {wet:null}; const first=points.findIndex(p=>p.wet); if(first<0)return {wet:false}; let end=first; while(end+1<points.length&&points[end+1].wet)end++; return {wet:true,start:points[first].time,end:new Date(points[end].time.getTime()+3600000),peak:points.slice(first,end+1).reduce((a,b)=>(finite(a.precip)??-1)>(finite(b.precip)??-1)?a:b)};
   }
   function predictionMemory(event) {
     const key=`skymap.lab.prediction.${state.place.lat.toFixed(2)}.${state.place.lon.toFixed(2)}`; let previous=null; try{previous=JSON.parse(localStorage.getItem(key)||'null');}catch(_){}
+    // The first paint comes before the learned blend. Comparing it with a saved reading would invent a shift.
+    if(!state.learnedSettled)return {stability:'New reading',change:'Checking the latest forecasts for this point.'};
     const current=event?{savedAt:Date.now(),start:event.start.toISOString(),end:event.end.toISOString(),confidence:eventConfidence(event).label}:null; let stability='New reading',change='This is the first forecast stored for this point.';
     if(previous?.start&&event){
       const shift=Math.round((event.start-new Date(previous.start))/60000); const age=Date.now()-(previous.savedAt||0);
@@ -644,7 +656,7 @@
       rail.dataset.state=hasEvidence?'dry':'loading'; text('#answer-eyebrow','AT THIS POINT'); text('#answer-title',hasEvidence?'No rain or snow expected':'The forecast is incomplete');
       text('#answer-copy',hasEvidence?'The forecasts keep this spot mostly dry. This updates if that changes.':'SkyMap will not translate missing precipitation values into a dry forecast.');
       text('#first-possible',hasEvidence?'None found':'—'); text('#main-window',hasEvidence?'Nothing expected':'Waiting for data'); text('#likely-end','—'); text('#event-confidence',hasEvidence?'Dry signal':'Unknown'); text('#timing-confidence','No window');
-      text('#event-name',hasEvidence?'No rain or snow expected':'Forecast unavailable'); text('#event-state',hasEvidence?'DRY':'UNKNOWN'); text('#event-story',hasEvidence?'None of the forecasts show meaningful rain or snow here in the next seven days.':'Some forecast data is missing, so SkyMap will not call it dry.');
+      text('#event-name',hasEvidence?'No rain or snow expected':'Forecast unavailable'); text('#event-state',hasEvidence?'DRY':'UNKNOWN'); text('#event-story',hasEvidence?'No part of the next seven days looks likely enough to call rain or snow.':'Some forecast data is missing, so SkyMap will not call it dry.');
       renderEventFlow(null); renderEvidence(null,current,memory); text('#forecast-stage','Nothing expected'); renderPointReadout(); renderEventWindow(); return;
     }
     const leadHours=(event.start-now)/3600000; const type=event.snow==null?'precipitation':event.snow>=45?'snow':event.snow>=20?'mixed precipitation':'rain'; const noun=type==='snow'?'Snow':type==='rain'?'Rain':type==='mixed precipitation'?'Mixed precipitation':'Precipitation'; const starts=event.modelWindows.filter(w=>w.wet&&w.start).map(w=>w.start); const early=starts.length?new Date(Math.min(...starts.map(d=>d.getTime()))):event.start;
@@ -652,7 +664,7 @@
     text('#answer-eyebrow',leadHours<=3?'HAPPENING SOON':'COMING UP');
     if(leadHours<=0&&event.end>now){text('#answer-title',`${noun} now`);text('#answer-copy',`Follow the map to see it move, and check the likely end time.`);}
     else if(leadHours<=3){text('#answer-title',`${noun} is approaching`);text('#answer-copy',`It is close enough now that radar is the best guide.`);}
-    else if(leadHours<=48){text('#answer-title',`${noun} ${/strong/i.test(confidence.label)?'expected':'possible'}`);text('#answer-copy',`${event.modelWindows.filter(w=>w.wet).length} of ${MODELS.length} forecasts agree.`);}
+    else if(leadHours<=48){text('#answer-title',`${noun} ${/strong/i.test(confidence.label)?'expected':'possible'}`);text('#answer-copy',event.chance!=null?`About a ${event.chance}% chance in the wettest hour.`:`${event.modelWindows.filter(w=>w.wet).length} of ${MODELS.length} forecasts agree.`);}
     else{text('#answer-title',`${noun} possible later this week`);text('#answer-copy','Still a few days away, so the timing will firm up.');}
     text('#first-possible',fmtTime(early)); text('#main-window',timeRange(event.start,event.end)); text('#likely-end',fmtTime(event.end)); text('#event-confidence',confidence.label); text('#timing-confidence',confidence.timing);
     text('#event-name',`${fmtDay(event.start)} ${type} · ${timeRange(event.start,event.end)}`); text('#event-state',leadHours<=3?'TRACKED':confidence.label.toUpperCase());
@@ -661,7 +673,8 @@
   function eventStory(event,confidence) {
     const support=event.modelWindows.filter(w=>w.wet).length;
     const shift=confidence.spread<=2?'They agree closely on the start time.':confidence.spread<=5?'They differ by a few hours on the start.':'They still disagree on when it starts.';
-    return `${support} of ${MODELS.length} forecasts show this. ${shift}`;
+    const chance=event.chance!=null?`About a ${event.chance}% chance in the wettest hour. `:'';
+    return `${chance}${support} of ${MODELS.length} main forecasts show this. ${shift}`;
   }
   function renderForecastStage(event,confidence) {
     const lead=confidence.lead; const stage=lead<=2?'Live radar handoff':lead<=12?'High-resolution guidance':lead<=48?'Regional forecast':lead<=120?'Event tracking':'Long-range signal'; text('#forecast-stage',stage);
@@ -672,7 +685,7 @@
     const start=new Date(event.start.getTime()-6*3600000); const count=Math.min(42,Math.max(20,Math.ceil((event.end-start)/3600000)+6));
     for(let i=0;i<count;i++){
       const t=new Date(start.getTime()+i*3600000),p=blendAt(t); const el=document.createElement('i'); el.className='flow-step';
-      if(Math.abs(t-Date.now())<1800000)el.classList.add('now'); const wet=finite(p?.wet); el.style.setProperty('--strength',wet==null?4:clamp(wet,4,100)); el.title=`${fmtTime(t)} · ${wet==null?'unknown':`${wet}% weighted wet support`}`; wrap.append(el);
+      if(Math.abs(t-Date.now())<1800000)el.classList.add('now'); const wet=finite(p?.wet); el.style.setProperty('--strength',wet==null?4:clamp(wet,4,100)); el.title=`${fmtTime(t)} · ${wet==null?'unknown':p.learned?`${wet}% chance`:`${wet}% weighted wet support`}`; wrap.append(el);
     }
   }
   function renderEvidence(event,current,memory) {
@@ -695,9 +708,9 @@
     const wrap=$('#rainline'); wrap.innerHTML=''; if(!state.consensus.length){wrap.innerHTML='<div class="rainline-loading">Forecast guidance is unavailable for this point.</div>';return;}
     const groups=new Map(); state.consensus.forEach(p=>{const key=dateKey(p.time);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);});
     [...groups.entries()].slice(0,8).forEach(([key,points],dayIndex)=>{
-      const known=points.map(point=>finite(point.wet)).filter(value=>value!=null),maxWet=known.length?Math.max(...known):null; const wetHours=points.filter(p=>finite(p.wet)!=null&&p.wet>=42).length; const first=points.find(p=>finite(p.wet)!=null&&p.wet>=42); const last=[...points].reverse().find(p=>finite(p.wet)!=null&&p.wet>=42);
-      const line=document.createElement('article'); line.className='day-line'; line.dataset.state=maxWet==null?'unknown':maxWet>=64?'likely':wetHours?'watching':'dry'; line.style.setProperty('--wet',maxWet??4);
-      const ribbon=points.map((p,i)=>{const wet=finite(p.wet);if(wet==null||wet<25)return '';const level=wet>=80?4:wet>=62?3:wet>=42?2:1;return `<i class="hour-cell" data-level="${level}" style="left:${i/points.length*100}%;width:${100/points.length+.3}%" title="${esc(fmtTime(p.time))}: ${wet}% weighted wet support"></i>`;}).join('');
+      const known=points.map(point=>finite(point.wet)).filter(value=>value!=null),maxWet=known.length?Math.max(...known):null; const wetHours=points.filter(callsRain).length; const first=points.find(callsRain); const last=[...points].reverse().find(callsRain);
+      const line=document.createElement('article'); line.className='day-line'; line.dataset.state=maxWet==null?'unknown':points.some(p=>p.learned?rainLevel(p)>=3:p.wet>=64)?'likely':wetHours?'watching':'dry'; line.style.setProperty('--wet',maxWet??4);
+      const ribbon=points.map((p,i)=>{const wet=finite(p.wet),level=rainLevel(p);if(!level)return '';return `<i class="hour-cell" data-level="${level}" style="left:${i/points.length*100}%;width:${100/points.length+.3}%" title="${esc(fmtTime(p.time))}: ${wet}% ${p.learned?'chance':'weighted wet support'}"></i>`;}).join('');
       const label=dayIndex===0?'Today':dayIndex===1?'Tomorrow':fmtDay(points[0].time); const status=maxWet==null?'Guidance unavailable':!wetHours?'No strong event':`${fmtTime(first.time)}–${fmtTime(new Date(last.time.getTime()+3600000))}`;
       line.innerHTML=`<span class="day-label"><b>${esc(label)}</b><small>${esc(fmtDate(points[0].time))}</small></span><div class="day-ribbon">${ribbon}</div><em>${esc(status)}</em>`; wrap.append(line);
     });
@@ -753,6 +766,13 @@
     void window.SkyMapForecastIQ25?.warm?.(lat,lon);
   }
 
+  async function warmLearned(requestId) {
+    const {lat,lon}=state.place;
+    try{await window.SkyMapLearnedBlend?.warm?.(lat,lon);}catch(_){}
+    if(requestId!==state.requestId)return;
+    state.learnedSettled=true; if(state.models.size)scheduleForecastRender(80,{allowPartial:true});
+  }
+
   async function warmPublicCourt() {
     if(Date.now()-state.publicCourtFetchedAt<15*60*1000)return;
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
@@ -771,6 +791,7 @@
     setTimeout(()=>{
       if(requestId!==state.requestId)return;
       warmEvidence();
+      void warmLearned(requestId);
       void warmPublicCourt();
       void buildFrames().then(()=>{if(requestId!==state.requestId)return;setFeedHealth();if(state.models.size)scheduleForecastRender(80,{allowPartial:true});else if(state.modelErrors.size>=MODELS.length)renderForecastUnavailable();}).catch(error=>{state.metadataErrors.push(String(error));showToast('Radar metadata is delayed; forecast guidance can still load.');});
     },delay);
@@ -778,7 +799,7 @@
 
   async function refreshAll({forceLive=false}={}) {
     const id=++state.requestId; abortModelRequests(); clearTimeout(scheduleForecastRender.timer);
-    state.models.clear(); state.modelErrors.clear(); state.modelStale.clear(); state.evidenceReady.clear(); state.enrichmentStarted=false; state.frameReading=null; state.liveRadarReading=null;
+    state.models.clear(); state.modelErrors.clear(); state.modelStale.clear(); state.evidenceReady.clear(); state.enrichmentStarted=false; state.learnedSettled=false; state.frameReading=null; state.liveRadarReading=null;
     const plan=transportPlan(); state.transport={requestId:id,startedAt:monotonicNow(),firstPaintMs:null,models:{},plan};
     text('#feed-title','Connecting weather sources'); text('#feed-detail','Environment Canada and four forecasts'); $('#feed-health').dataset.state='loading';
     const requests=new Map(); let deferredStarted=false;

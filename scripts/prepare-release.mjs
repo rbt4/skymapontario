@@ -37,7 +37,7 @@ if (!mainActivity.includes('requestAutomaticLocation')
   throw new Error('Native current-location startup and resume handling is missing');
 }
 
-const appScripts = ['native.js', 'conditions.js', 'visit.js', 'forecast-intelligence-25.js', 'accuracy-engine.js', 'evidence-router.js', 'app.js', 'sw.js'];
+const appScripts = ['native.js', 'conditions.js', 'visit.js', 'forecast-intelligence-25.js', 'accuracy-engine.js', 'learned-model.js', 'learned-blend.js', 'evidence-router.js', 'app.js', 'sw.js'];
 for (const required of [...appScripts.map(file => `app/${file}`), 'app/app.css', 'app/icon.svg', 'app/vendor/gifenc.esm.js', 'assets/site.css', 'assets/site.js']) {
   if (!fs.existsSync(path.join(root, required))) throw new Error(`Missing release asset: ${required}`);
 }

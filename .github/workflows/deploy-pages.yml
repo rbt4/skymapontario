@@ -35,6 +35,7 @@ jobs:
           node scripts/check-wms-times.mjs
           node scripts/check-forecast-contract.mjs
           node scripts/check-evidence-router.mjs
+          node scripts/check-learned-blend.mjs
           node scripts/check-progressive-fast-path.mjs
           node scripts/check-forecast-court.mjs
           grep -q "android.useAndroidX=true" gradle.properties
@@ -42,6 +43,7 @@ jobs:
       - name: Verify every live source used by the product
         run: |
           node scripts/check-live-sources.mjs
+          node scripts/check-learned-blend.mjs --live
           node scripts/check-wms-times.mjs --live
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -140,6 +142,8 @@ jobs:
           grep -q 'SkyMapBack' $A/app.js
           grep -q 'governed-single-pass' $A/evidence-router.js
           grep -q 'truth_contract' $A/accuracy-engine.js
+          grep -q 'SkyMapLearnedModel' $A/learned-model.js
+          grep -q 'SkyMapLearnedBlend' $A/learned-blend.js
           grep -q 'google_weathernext2_ensemble' $A/forecast-intelligence-25.js
           grep -q 'weather-alerts' $A/conditions.js
           grep -q 'aqhi-observations-realtime' $A/conditions.js

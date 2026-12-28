@@ -151,11 +151,12 @@
     const observedRate = frame && frame.kind !== 'guidance' && Number.isFinite(pointValue) ? Math.max(0, pointValue) : null;
     const ensembleAny = finite(ensemble?.any);
     const support = finite(blend?.wet);
+    const learned = Boolean(blend?.learned), supportCut = learned ? blend.cut : 55;
     const wet = (observedRate !== null && observedRate >= WET_RATE)
-      || modelAmount >= .12
+      || (learned ? guidanceAmount !== null && guidanceAmount >= .12 : modelAmount >= .12)
       || (ensembleAny !== null && ensembleAny >= 50)
-      || (support !== null && support >= 55);
-    return { time: date, frame, pointValue: finite(pointValue), modelAmount, observedRate, ensembleAny, ensembleHeavy: finite(ensemble?.heavy), support, wet };
+      || (support !== null && support >= supportCut);
+    return { time: date, frame, pointValue: finite(pointValue), modelAmount, observedRate, ensembleAny, ensembleHeavy: finite(ensemble?.heavy), support, learned, supportCut: learned ? supportCut : 50, wet };
   }
 
   function likelihoodLabel(peak) {
@@ -175,6 +176,9 @@
     }
     const support = samples.map(sample => sample.support).filter(Number.isFinite);
     const peak = support.length ? Math.round(Math.max(...support)) : 0;
+    if (support.length && samples.every(sample => sample.learned || !Number.isFinite(sample.support))) {
+      return { score: peak, value: `${peak}%`, label: likelihoodLabel(peak), source: 'Chance of rain in the wettest hour, learned from past forecasts and Ontario station reports.' };
+    }
     return {
       score: peak,
       value: peak >= 70 ? 'WET' : peak >= 45 ? 'MIXED' : 'LOW',
@@ -191,10 +195,10 @@
     const votes = [];
     const point = peak(samples.map(sample => sample.pointValue).filter(Number.isFinite));
     const reps = peak(samples.map(sample => sample.ensembleAny).filter(Number.isFinite));
-    const support = peak(samples.map(sample => sample.support).filter(Number.isFinite));
+    const supported = samples.filter(sample => Number.isFinite(sample.support));
     if (point !== null) votes.push(point >= .12);
     if (reps !== null) votes.push(reps >= 50);
-    if (support !== null) votes.push(support >= 50);
+    if (supported.length) votes.push(supported.some(sample => sample.support >= (sample.supportCut ?? 50)));
     const wetVotes = votes.filter(Boolean).length;
     const aligned = votes.length ? Math.max(wetVotes, votes.length - wetVotes) / votes.length : 0;
     if (lead > 32) return { label: aligned >= .75 ? 'Medium · longer lead, sources align' : 'Guarded · longer lead or mixed sources', short: aligned >= .75 ? 'Medium' : 'Guarded', level: 'guarded' };

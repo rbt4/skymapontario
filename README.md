@@ -11,6 +11,7 @@ Will it rain while you're there? Pick a place in Ontario and the hours you'll be
 - **Visit check.** Choose when you arrive and leave, up to 48 hours ahead. SkyMap checks only that window and makes a picture or short GIF you can send.
 - **Live radar and what comes next.** One timeline runs from measured radar to the official short-range forecast. Each part is labelled, so a forecast is never passed off as radar.
 - **Seven days ahead.** Four separate forecasts are compared, and SkyMap says how well they agree.
+- **Rain chances that learn.** From one to three days ahead, eleven models are combined by a method trained on past forecasts and real Ontario station reports. In testing it cut the error by about 20 to 45%. [How it was tested](verification/LEARNED-BLEND.md).
 - **Storms, smoke, air quality and temperature** map layers, plus Environment Canada alerts for your spot.
 - **Honest about gaps.** If data is missing, it says so. It never turns missing data into "dry".
 

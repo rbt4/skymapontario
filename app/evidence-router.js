@@ -6,6 +6,7 @@
   const SNOW_CODES = new Set([71,73,75,77,85,86]);
   const GOVERNANCE_LOCKS = Object.freeze({
     learnedModelWeights: false,
+    learnedBlend: '24-78h, explicit release 40.2.0, automatic fallback to the standard blend',
     shadowModelWeights: 'collect-only',
     promotion: 'explicit-release-after-sealed-court',
     timingOffsets: false,
@@ -155,7 +156,21 @@
     if (!snowSignal && occurrence != null && occurrence < 18 && precipitation != null && precipitation < .09 && code != null && PRECIP_CODES.has(code)) code = 3;
     if (occurrence != null && occurrence >= 58 && anchorCode != null && PRECIP_CODES.has(anchorCode)) code = anchorCode;
 
+    // From one to three days ahead a blend trained on past forecasts replaces the
+    // weighted vote. It returns null when any input is missing, and the vote stands.
+    const learned = options.learned === undefined
+      ? window.SkyMapLearnedBlend?.at?.(place.lat, place.lon, target)
+      : options.learned;
+    const learnedChance = finite(learned?.probability), learnedCut = finite(learned?.cut);
+    const useLearned = learnedChance != null && learnedCut != null && leadHours >= 23.4 && leadHours <= 78.6;
+    const standard = occurrence;
+    if (useLearned) {
+      occurrence = Number(clamp(learnedChance, 0, 100).toFixed(0));
+      if (occurrence < learnedCut / 2 && !snowSignal && code != null && PRECIP_CODES.has(code)) code = 3;
+    }
+
     const output = { ...base, wet:occurrence, precip:precipitation, code };
+    if (useLearned) { output.learned = true; output.cut = Math.round(learnedCut); }
     output.routing = Object.freeze({
       version: VERSION,
       mode: 'governed-single-pass',
@@ -167,6 +182,8 @@
       withheldSources: Object.freeze(withheldSources),
       duplicateSourcesPrevented: duplicatesPrevented,
       rawModelRowsMutated: 0,
+      method: useLearned ? 'learned-blend' : 'standard-blend',
+      standardProbability: standard,
       sharedProbability: shared.value == null ? null : Number(shared.value.toFixed(1)),
       weatherNextSpread: finite(weatherNext?.spread),
       governanceLocks: GOVERNANCE_LOCKS

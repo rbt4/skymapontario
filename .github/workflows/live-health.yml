@@ -20,5 +20,6 @@ jobs:
           node-version: '22'
       - run: node scripts/check-wms-times.mjs --live
       - run: node scripts/check-live-sources.mjs
+      - run: node scripts/check-learned-blend.mjs --live
       - run: node scripts/check-station-truth.mjs --live
       - run: node scripts/check-collector-health.mjs

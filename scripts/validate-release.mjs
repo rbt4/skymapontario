@@ -61,7 +61,7 @@ assert(siteJs.length < 16000, 'Landing JavaScript has become bloated');
 assert(!fs.existsSync('lab') && !fs.existsSync('app/lab/lab.js') && !fs.existsSync('app/frontline.part-0.js'), 'A second app surface or patch layer returned');
 assert(labRedirect.includes('url=../') && labRedirect.includes('noindex'), 'Old Future Lab links do not redirect to the app');
 const scripts = [...app.matchAll(/<script src="([^"]+)"><\/script>/g)].map(match => match[1]);
-const order = ['vendor/leaflet.js', 'native.js', 'conditions.js', 'visit.js', 'accuracy-engine.js', 'evidence-router.js', 'app.js'].map(file => scripts.indexOf(file));
+const order = ['vendor/leaflet.js', 'native.js', 'conditions.js', 'visit.js', 'accuracy-engine.js', 'learned-model.js', 'learned-blend.js', 'evidence-router.js', 'app.js'].map(file => scripts.indexOf(file));
 assert(order.every(index => index >= 0) && order.every((value, index) => index === 0 || value > order[index - 1]), `App scripts are missing or out of order: ${scripts.join(', ')}`);
 assert(app.includes('src="forecast-intelligence-25.js" data-phase="capture"') && app.includes('src="forecast-intelligence-25.js" data-phase="augment"'), 'Forecast IQ capture/augment phases are missing');
 assert(appJs.includes('window.SkyMapEvidenceRouter?.route') && appJs.includes('personalShadowAt'), 'Evidence router or personal shadow is disconnected from the blend');
