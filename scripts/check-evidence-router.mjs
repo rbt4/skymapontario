@@ -58,6 +58,14 @@ assert.equal(duplicate.rows.length, 2);
 assert.equal(duplicate.duplicates, 1);
 
 assert.equal(router.contract.governanceLocks.learnedModelWeights, false);
+const row = (wet, snow, code, temp, weight = .25) => ({ wet, snow, code, temp, weight });
+assert.equal(router.phaseOf([row(true, .4, 73, -6), row(true, .2, 71, -5), row(false, 0, 3, -6)]), 'snow');
+assert.equal(router.phaseOf([row(true, 0, 61, 8), row(true, 0, 63, 9)]), 'rain');
+assert.equal(router.phaseOf([row(true, 0, 66, -1), row(true, 0, 67, -1), row(true, .1, 71, -1)]), 'ice');
+assert.equal(router.phaseOf([row(true, 0, 61, 1), row(true, .3, 73, 0)]), 'mixed');
+assert.equal(router.phaseOf([row(false, 0, 3, -9)]), 'snow');
+assert.equal(router.phaseOf([row(false, 0, 3, 14)]), 'rain');
+assert.equal(router.phaseOf([]), 'rain');
 assert.match(router.contract.governanceLocks.learnedBlend, /automatic fallback/);
 assert.equal(router.contract.governanceLocks.shadowModelWeights, 'collect-only');
 assert.equal(router.contract.governanceLocks.promotion, 'explicit-release-after-sealed-court');

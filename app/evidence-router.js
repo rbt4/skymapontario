@@ -65,6 +65,24 @@
     };
   }
 
+  // Radar measures how much is falling, not what. The type comes from the forecasts:
+  // what the wet models show, and the temperature when none of them is wet.
+  function phaseOf(rows) {
+    const known = (rows || []).filter(Boolean), weight = list => list.reduce((sum, row) => sum + (finite(row.weight) ?? 1), 0);
+    const wet = known.filter(row => row.wet), ice = wet.filter(row => [56, 57, 66, 67].includes(finite(row.code)));
+    const snow = wet.filter(row => !ice.includes(row) && ((finite(row.snow) ?? 0) > 0 || SNOW_CODES.has(finite(row.code))));
+    const warm = known.filter(row => finite(row.temp) != null);
+    const temp = warm.length ? warm.reduce((sum, row) => sum + row.temp * (finite(row.weight) ?? 1), 0) / weight(warm) : null;
+    if (wet.length) {
+      const iceShare = weight(ice) / weight(wet), snowShare = weight(snow) / weight(wet);
+      if (iceShare >= .5) return 'ice';
+      if (snowShare >= .7) return 'snow';
+      if (snowShare + iceShare >= .3 || (temp != null && temp <= -2)) return 'mixed';
+      return 'rain';
+    }
+    return temp == null || temp >= 2.5 ? 'rain' : temp <= -1 ? 'snow' : 'mixed';
+  }
+
   function representativeCode(rows) {
     const weights = new Map();
     for (const row of rows || []) {
@@ -195,6 +213,7 @@
     version: VERSION,
     mode: 'governed-single-pass',
     route,
+    phaseOf,
     contract: Object.freeze({ finite, mix, horizonProfile, dedupeContributors, weightedProbability, governanceLocks:GOVERNANCE_LOCKS })
   });
 })();

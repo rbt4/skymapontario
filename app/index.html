@@ -76,11 +76,8 @@
         <small id="point-readout-copy">Radar and forecasts are loading.</small>
       </div>
 
-      <div class="intensity-key" id="map-legend" data-kind="rain" aria-label="Map legend">
-        <span><i data-kind="drizzle"></i><b>Few drops</b></span>
-        <span><i data-kind="rain"></i><b>Rain</b></span>
-        <span><i data-kind="heavy"></i><b>Heavy</b></span>
-        <span><i data-kind="snow"></i><b>Snow</b></span>
+      <div class="intensity-key" id="map-legend" data-kind="gradient" aria-label="Map legend">
+        <span class="legend-gradient"><b>Rain or snow</b><i style="background:linear-gradient(90deg,#99ccff,#0099ff 12%,#00ff66 24%,#00cc00 37%,#006600 50%,#ffff33 56%,#ff9900 68%,#ff0000 80%,#ff0099 88%,#660099)"></i><small><em>Light</em><em>Extreme</em></small></span>
       </div>
 
       <div class="map-controls">
@@ -197,7 +194,7 @@
         <a href="ATTRIBUTION.md">Sources ↗</a>
         <a href="../privacy.html">Privacy</a>
         <a href="https://github.com/rbt4/skymapontario" rel="noopener">Star on GitHub ↗</a>
-        <span class="version-label">SkyMap <b id="version-label">40.2.0</b></span>
+        <span class="version-label">SkyMap <b id="version-label">40.2.1</b></span>
       </footer>
       <p class="official-note">Independent and not affiliated with the Government of Canada. Weather data can be delayed or unavailable. Follow official alerts and emergency instructions.</p>
     </section>
@@ -244,14 +241,14 @@
         <h2 id="visit-result-title">Checking your exact window</h2>
         <p id="visit-result-copy"></p>
         <div class="visit-likelihood">
-          <span><small>RAIN</small><b id="visit-likelihood-value">—</b></span>
+          <span><small>CHANCE</small><b id="visit-likelihood-value">—</b></span>
           <div><strong id="visit-likelihood-label">Resolving</strong><div class="visit-meter"><i id="visit-likelihood-meter"></i></div><em id="visit-likelihood-source"></em></div>
         </div>
         <div class="visit-window-track" id="visit-window-track" aria-label="Rain through your visit window"></div>
         <div class="visit-facts">
           <span><small>WHEN</small><b id="visit-arrival-fact">—</b></span>
           <span><small>PEAK</small><b id="visit-peak-fact">—</b></span>
-          <span><small>RAIN AREA</small><b id="visit-band-fact">—</b></span>
+          <span><small>NEARBY</small><b id="visit-band-fact">—</b></span>
           <span><small>CONFIDENCE</small><b id="visit-confidence-fact">—</b></span>
         </div>
         <p class="visit-evidence" id="visit-evidence"></p>

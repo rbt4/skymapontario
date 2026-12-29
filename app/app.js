@@ -387,9 +387,8 @@
   }
   function renderLegend() {
     const el=$('#map-legend'); if(!el)return; const legend=MODES[state.mode].legend;
-    if(!legend){el.dataset.kind='rain';el.innerHTML=renderLegend.rain||el.innerHTML;return;}
-    renderLegend.rain=renderLegend.rain||(el.dataset.kind==='rain'?el.innerHTML:'');
-    el.dataset.kind='gradient';
+    renderLegend.rain=renderLegend.rain||el.innerHTML;
+    if(!legend){el.innerHTML=renderLegend.rain;return;}
     el.innerHTML=`<span class="legend-gradient"><b>${esc(legend.title)}</b><i style="background:linear-gradient(90deg,${esc(legend.stops)})"></i><small><em>${esc(legend.low)}</em><em>${esc(legend.high)}</em></small></span>`;
   }
   function updateContextLayer() {
@@ -555,22 +554,28 @@
     try{localStorage.setItem(key,JSON.stringify(current));}catch(_){} return {stability,change};
   }
 
-  function classifyCondition(precip,snow=0,code=0) {
-    const amount=finite(precip),snowAmount=finite(snow),weatherCode=finite(code);
-    if((snowAmount!=null&&snowAmount>.05)||(weatherCode!=null&&[71,73,75,77,85,86].includes(weatherCode)))return {label:(snowAmount??0)>=1?'Steady snow':'Light snow',short:'Snow',state:'snow'};
+  function classifyCondition(precip,phase='rain',code=null) {
+    const amount=finite(precip),weatherCode=finite(code),codeWet=weatherCode!=null&&PRECIP_CODES.has(weatherCode);
     if(amount==null&&weatherCode==null)return {label:'Checking now',short:'Checking',state:'loading'};
-    if(amount!=null&&amount<.03&&(weatherCode==null||!PRECIP_CODES.has(weatherCode)))return {label:'Dry now',short:'Dry',state:'dry'};
+    if((amount??0)<.03&&!codeWet)return {label:'Dry now',short:'Dry',state:'dry'};
+    if(phase==='ice')return {label:'Freezing rain',short:'Freezing rain',state:'wet'};
     if(amount==null)return {label:'Precipitation signal',short:'Precipitation',state:'uncertain'};
+    if(phase==='snow'){
+      if(amount<.18)return {label:'A few flakes',short:'Flakes',state:'snow'};
+      return amount<1?{label:'Light snow',short:'Light snow',state:'snow'}:amount<2.5?{label:'Steady snow',short:'Snow',state:'snow'}:{label:'Heavy snow',short:'Heavy snow',state:'snow'};
+    }
+    if(phase==='mixed')return {label:amount<1.5?'Light rain or snow':amount<5?'Rain or snow':'Heavy rain or snow',short:'Rain or snow',state:'wet'};
     if(amount<.18)return {label:'A few drops',short:'Few drops',state:'uncertain'};
     if(amount<1.5)return {label:'Light rain',short:'Light rain',state:'wet'};
     if(amount<5)return {label:'Steady rain',short:'Rain',state:'wet'};
     return {label:'Heavy rain',short:'Heavy rain',state:'wet'};
   }
+  function phaseAt(target) { return window.SkyMapEvidenceRouter?.phaseOf?.(modelRowsAt(target).rows)||'rain'; }
   function currentCondition() {
-    const radar=state.liveRadarReading;
-    if(radar&&Number.isFinite(radar.rate))return classifyCondition(radar.rate,0,0);
-    const current=blendAt(new Date());
-    return current?classifyCondition(current.precip,current.snow>40?.3:0,current.code):{label:'Checking now',short:'Checking',state:'loading'};
+    const radar=state.liveRadarReading,now=new Date();
+    if(radar&&Number.isFinite(radar.rate))return classifyCondition(radar.rate,phaseAt(now));
+    const current=blendAt(now);
+    return current?classifyCondition(current.precip,phaseAt(now),current.code):{label:'Checking now',short:'Checking',state:'loading'};
   }
 
   function plausibleFeatureValue(properties) {
@@ -622,14 +627,14 @@
     if(frame&&frame.time&&Math.abs(minutesFromNow(frame.time))>15){
       const selectedReading=state.frameReading?.time===frame.time&&state.frameReading?.frame?.layer===frame.layer?state.frameReading:null;
       const point=blendAt(frame.time);
-      const condition=selectedReading?classifyCondition(selectedReading.rate):point?classifyCondition(point.precip,point.snow>40?.3:0,point.code):null;
+      const phase=phaseAt(frame.time),condition=selectedReading?classifyCondition(selectedReading.rate,phase):point?classifyCondition(point.precip,phase,point.code):null;
       title=condition?condition.label:'Forecast point'; stateName=condition?.state||'loading'; copy=`${fmtTime(frame.time)} · ${frame.kind==='nowcast'?'near-future':'model guidance'}`;
     } else if(event){
       const lead=Math.round((event.start-Date.now())/60000);
-      if(nowCondition.state==='dry'&&lead>0&&lead<=180){title=`${event.snow==null?'Precipitation':'Rain'} in about ${roundedMinutes(lead)}`;copy=`Most likely ${timeRange(event.start,event.end)}`;stateName=event.snow>=45?'snow':'wet';}
+      if(nowCondition.state==='dry'&&lead>0&&lead<=180){title=`${event.snow==null?'Precipitation':event.snow>=45?'Snow':event.snow>=20?'Rain or snow':'Rain'} in about ${roundedMinutes(lead)}`;copy=`Most likely ${timeRange(event.start,event.end)}`;stateName=event.snow>=45?'snow':'wet';}
       else if(nowCondition.state==='dry'){copy=`Next event ${fmtDay(event.start)} · ${timeRange(event.start,event.end)}`;}
       else copy=`Likely easing around ${fmtTime(event.end)}`;
-    } else if(nowCondition.state==='dry'){copy='No strong rain signal in the near window';}
+    } else if(nowCondition.state==='dry'){copy='No strong rain or snow signal in the near window';}
     const el=$('#point-readout'); el.dataset.state=stateName;
     text('#point-readout-kicker',frame?.kind==='observed'?'AT THIS POINT':frame?.kind==='nowcast'?'PREDICTED HERE':'GUIDANCE HERE');
     text('#point-readout-title',title); text('#point-readout-copy',copy); placeMarker(stateName); requestPointReadoutPosition();
@@ -690,7 +695,7 @@
   }
   function renderEvidence(event,current,memory) {
     const sourceGrid=$('#source-grid'); sourceGrid.innerHTML=''; const cards=[
-      {name:'ECCC radar',role:'Measured precipitation',state:state.frames.some(f=>f.kind==='observed')?'ready':'error',value:state.liveRadarReading?`${classifyCondition(state.liveRadarReading.rate).short} at pinpoint`:'Available on map'},
+      {name:'ECCC radar',role:'Measured precipitation',state:state.frames.some(f=>f.kind==='observed')?'ready':'error',value:state.liveRadarReading?`${currentCondition().short} at pinpoint`:'Available on map'},
       {name:'ECCC extrapolation',role:'0–2 hour official nowcast',state:state.frames.some(f=>f.kind==='nowcast')?'ready':'error',value:state.frames.some(f=>f.kind==='nowcast')?'Connected':'Unavailable'},
       {name:'HRDPS',role:'2.5 km Canadian map guidance',state:state.frames.some(f=>f.kind==='guidance')?'ready':'error',value:state.frames.some(f=>f.kind==='guidance')?'Connected':'Unavailable'}
     ];
@@ -912,7 +917,7 @@
     get frames(){return state.frames.slice();},
     get mode(){return state.mode;},
     isNative:IS_NATIVE, models:MODELS.map(model=>({...model})),
-    blendAt, layerTimes, featureValue, geometFetch, geometEndpoints, nearestTime,
+    blendAt, phaseAt, layerTimes, featureValue, geometFetch, geometEndpoints, nearestTime,
     fmt, fmtTime, fmtDay, fmtDate, dateKey, esc, finite, clamp, showToast, setMode, openPlaceDialog,
     showTime(target){if(state.mode!=='rain'&&!MODES[state.mode].timeline)leaveStaticMode();stop();showFrame(nearestFrameIndex(target),true);document.querySelector('.map-stage')?.scrollIntoView({behavior:'smooth',block:'start'});}
   };

@@ -212,17 +212,19 @@ async function climateTruth(loc,validAt,windowHours=1){
   return {wet,amount:amountN?+amount.toFixed(3):null,station:best.station,distanceKm:+best.distance.toFixed(1),rows:best.rows.length};
 }
 async function verifyPending(state, now){
-  const keep=[]; let verified=0;
+  const keep=[]; let verified=0,failures=0;
   for(const record of state.pending){
     if(record.validAt>now-VERIFY_DELAY_HOURS*3600000){keep.push(record);continue;}
     if(now-record.validAt>MAX_PENDING_AGE_DAYS*86400000)continue;
+    // The station service is down: keep the rest for the next run instead of timing out on each one.
+    if(failures>=4){keep.push(record);continue;}
     const loc=LOCATIONS.find(x=>x.id===record.locationId); if(!loc)continue;
     const truthCache=new Map(); let any=false;
     for(const [source,pred] of Object.entries(record.sources||{})){
       if(!pred)continue;
       const wh=pred.windowHours||1;
       if(!truthCache.has(wh)){
-        try{truthCache.set(wh,await climateTruth(loc,record.validAt,wh));}catch{truthCache.set(wh,null);}
+        try{truthCache.set(wh,await climateTruth(loc,record.validAt,wh));failures=0;}catch{failures++;truthCache.set(wh,null);}
       }
       const truth=truthCache.get(wh); if(!truth)continue;
       const key=metricKey(source,record.lead); const metric=state.metrics[key]||emptyMetric(source,record.lead);
@@ -297,7 +299,7 @@ async function main(){
   const now=Date.now(), state=(await loadState())||freshState();
   const verified=await verifyPending(state,now);
   const [hrdps,reps]=await Promise.all([
-    capability('HRDPS.CONTINENTAL.DIAG_PR_PT1H'), capability('REPS.DIAG.3_PRMM.ERGE1')
+    ...['HRDPS.CONTINENTAL.DIAG_PR_PT1H','REPS.DIAG.3_PRMM.ERGE1'].map(layer=>capability(layer).catch(e=>{console.warn(`⚠ ${layer}: ${e.message}`);return null;}))
   ]);
   let added=0;
   for(const loc of LOCATIONS){

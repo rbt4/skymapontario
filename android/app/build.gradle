@@ -8,8 +8,8 @@ android {
         applicationId 'ca.skymapontario.app'
         minSdk 24
         targetSdk 35
-        versionCode 40200
-        versionName '40.2.0'
+        versionCode 40201
+        versionName '40.2.1'
     }
 
     sourceSets {

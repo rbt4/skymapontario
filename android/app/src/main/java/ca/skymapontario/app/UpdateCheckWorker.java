@@ -147,7 +147,7 @@ public final class UpdateCheckWorker extends Worker {
         connection.setInstanceFollowRedirects(true);
         connection.setUseCaches(false);
         connection.setRequestProperty("Accept", "application/json,text/plain,application/vnd.android.package-archive,*/*;q=0.5");
-        connection.setRequestProperty("User-Agent", "SkyMapOntario/40.2.0 updater");
+        connection.setRequestProperty("User-Agent", "SkyMapOntario/40.2.1 updater");
         return connection;
     }
 

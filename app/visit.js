@@ -159,15 +159,24 @@
     return { time: date, frame, pointValue: finite(pointValue), modelAmount, observedRate, ensembleAny, ensembleHeavy: finite(ensemble?.heavy), support, learned, supportCut: learned ? supportCut : 50, wet };
   }
 
+  // One word for what is expected to fall, taken from the wet part of the visit.
+  function fallingWord(samples) {
+    const phases = (samples.some(sample => sample.wet) ? samples.filter(sample => sample.wet) : samples).map(sample => sample.phase).filter(Boolean);
+    if (phases.includes('ice')) return 'freezing rain';
+    if (!phases.length || phases.every(phase => phase === 'rain')) return 'rain';
+    return phases.every(phase => phase === 'snow') ? 'snow' : 'rain or snow';
+  }
+  const capital = word => word[0].toUpperCase() + word.slice(1);
   function likelihoodLabel(peak) {
     return peak >= 80 ? 'Very likely' : peak >= 60 ? 'Likely' : peak >= 40 ? 'Possible' : peak >= 20 ? 'Low chance' : 'Unlikely';
   }
   function visitLikelihood(samples) {
+    const falling = fallingWord(samples);
     if (samples.some(sample => sample.frame?.kind === 'observed' && sample.observedRate >= WET_RATE)) {
-      return { score: 100, value: 'NOW', label: 'Rain is present', source: 'Measured ECCC radar detects precipitation at the destination.' };
+      return { score: 100, value: 'NOW', label: `${capital(falling)} is falling`, source: 'Measured ECCC radar detects precipitation at the destination.' };
     }
     if (samples.some(sample => sample.frame?.kind === 'nowcast' && sample.observedRate >= WET_RATE)) {
-      return { score: 88, value: 'HIGH', label: 'Rain likely', source: 'The official radar-motion nowcast reaches the destination during this visit.' };
+      return { score: 88, value: 'HIGH', label: `${capital(falling)} likely`, source: 'The official radar-motion nowcast reaches the destination during this visit.' };
     }
     const ensemble = samples.map(sample => sample.ensembleAny).filter(Number.isFinite);
     if (ensemble.length) {
@@ -177,13 +186,13 @@
     const support = samples.map(sample => sample.support).filter(Number.isFinite);
     const peak = support.length ? Math.round(Math.max(...support)) : 0;
     if (support.length && samples.every(sample => sample.learned || !Number.isFinite(sample.support))) {
-      return { score: peak, value: `${peak}%`, label: likelihoodLabel(peak), source: 'Chance of rain in the wettest hour, learned from past forecasts and Ontario station reports.' };
+      return { score: peak, value: `${peak}%`, label: likelihoodLabel(peak), source: 'Chance of rain or snow in the wettest hour, learned from past forecasts and Ontario station reports.' };
     }
     return {
       score: peak,
       value: peak >= 70 ? 'WET' : peak >= 45 ? 'MIXED' : 'LOW',
       label: peak >= 70 ? 'Guidance leans wet' : peak >= 45 ? 'Mixed guidance' : 'Mostly dry',
-      source: peak ? 'Weighted forecast-family support; this is model agreement, not a calibrated probability.' : 'No strong rain signal is available from the connected guidance.'
+      source: peak ? 'Weighted forecast-family support; this is model agreement, not a calibrated probability.' : 'No strong rain or snow signal is available from the connected guidance.'
     };
   }
 
@@ -236,7 +245,7 @@
   // around the point before the later frame is wet at it.
   async function analyzeRainArea(samples, place) {
     const usable = samples.filter(sample => sample.frame);
-    if (!usable.length) return { label: 'Rain-area detail unavailable', detail: 'The point forecast is available, but the surrounding official weather layer did not resolve.' };
+    if (!usable.length) return { label: 'Nearby detail unavailable', detail: 'The point forecast is available, but the surrounding official weather layer did not resolve.' };
     const peak = visitPeakSample(usable);
     const target = peak.time.getTime();
     const lookback = peak.frame.kind === 'guidance' ? 60 * 60000 : 20 * 60000;
@@ -247,10 +256,10 @@
     } catch (_) {}
     const movingWindow = ringFrame !== peak.frame;
     const ring = await Promise.all(DIRECTIONS.map(async direction => ({ ...direction, value: finite(await sky().featureValue(ringFrame, ringPoint(place, direction))) })));
-    if (ring.filter(item => item.value !== null).length < 4) return { label: 'Rain-area detail limited', detail: 'Not enough surrounding point reads returned to classify a nearby rain band honestly.' };
+    if (ring.filter(item => item.value !== null).length < 4) return { label: 'Nearby detail limited', detail: 'Not enough surrounding point reads returned to describe the area honestly.' };
     const entries = ring.map(item => ({ ...item, wet: item.value !== null && item.value >= WET_RATE }));
     const wetEntries = entries.filter(item => item.wet);
-    if (!wetEntries.length) return { label: 'No organized rain band nearby', detail: 'The surrounding official layer does not show a meaningful wet area around the destination at the checked time.' };
+    if (!wetEntries.length) return { label: 'No organized band nearby', detail: 'The surrounding official layer does not show a meaningful wet area around the destination at the checked time.' };
     const total = wetEntries.reduce((sum, item) => sum + Math.max(WET_RATE, item.value), 0);
     const direction = visitDirectionFromVector(
       wetEntries.reduce((sum, item) => sum + item.dx * Math.max(WET_RATE, item.value), 0) / total,
@@ -260,13 +269,13 @@
     const movingToward = movingWindow && (peak.wet || (peak.pointValue !== null && peak.pointValue >= WET_RATE));
     if (organized) {
       return {
-        label: movingToward && direction ? `Rain band approaching from the ${direction}` : direction ? `Rain area strongest to the ${direction}` : 'Organized rain area nearby',
+        label: movingToward && direction ? `Band approaching from the ${direction}` : direction ? `Strongest to the ${direction}` : 'Organized area nearby',
         detail: movingToward
           ? `The official ${peak.frame.kind === 'guidance' ? 'HRDPS' : 'radar-motion'} layer places a broader wet area ${direction ? `${direction} of` : 'near'} the destination before precipitation reaches the point.`
           : `Several surrounding official point reads form a broader wet area${direction ? `, strongest to the ${direction}` : ''}.`
       };
     }
-    return { label: direction ? `Scattered cell to the ${direction}` : 'Scattered rain nearby', detail: 'The surrounding signal is isolated rather than a broad, organized rain band.' };
+    return { label: direction ? `Scattered cell to the ${direction}` : 'Scattered cells nearby', detail: 'The surrounding signal is isolated rather than a broad, organized band.' };
   }
 
   function buildVisitResult(start, end, samples, band, place = sky()?.place) {
@@ -278,21 +287,22 @@
     const peak = visitPeakSample(samples);
     const raining = samples.some(sample => sample.frame?.kind === 'observed' && sample.observedRate >= WET_RATE);
     const risk = likelihood.score >= 65 || samples.some(sample => sample.observedRate >= WET_RATE) ? 'high' : likelihood.score >= 35 || wetSamples.length ? 'medium' : 'low';
+    const falling = fallingWord(samples);
     let title, copy;
     if (raining) {
-      title = 'It is raining at the destination.';
+      title = falling === 'rain' ? 'It is raining at the destination.' : falling === 'snow' ? 'It is snowing at the destination.' : `${capital(falling)} at the destination now.`;
       copy = `Measured radar is wet at ${place.name}; the rest of the ${fmtTime(start)}–${fmtTime(end)} window is checked below.`;
     } else if (risk === 'high') {
-      title = 'Plan for rain during this visit.';
+      title = `Plan for ${falling} during this visit.`;
       copy = firstWet
-        ? `The strongest rain signal reaches ${place.name} around ${fmtTime(firstWet.time)}${lastWet && lastWet !== firstWet ? ` and remains relevant toward ${fmtTime(lastWet.time)}` : ''}.`
-        : `Multiple forecast signals raise the rain risk during ${fmtTime(start)}–${fmtTime(end)}.`;
+        ? `The strongest ${falling} signal reaches ${place.name} around ${fmtTime(firstWet.time)}${lastWet && lastWet !== firstWet ? ` and remains relevant toward ${fmtTime(lastWet.time)}` : ''}.`
+        : `Multiple forecast signals raise the risk of ${falling} during ${fmtTime(start)}–${fmtTime(end)}.`;
     } else if (risk === 'medium') {
-      title = 'A shower could interrupt this visit.';
-      copy = firstWet ? `The rain signal is most relevant near ${fmtTime(firstWet.time)}, but placement or timing can still shift.` : 'Some guidance supports rain, but no decisive wet period is fixed over the destination.';
+      title = falling === 'rain' ? 'A shower could interrupt this visit.' : `${capital(falling)} could interrupt this visit.`;
+      copy = firstWet ? `The ${falling} signal is most relevant near ${fmtTime(firstWet.time)}, but placement or timing can still shift.` : `Some guidance supports ${falling}, but no decisive wet period is fixed over the destination.`;
     } else {
       title = 'This visit currently looks mostly dry.';
-      copy = `No strong rain signal is fixed over ${place.name} from ${fmtTime(start)} to ${fmtTime(end)}.`;
+      copy = `No strong rain or snow signal is fixed over ${place.name} from ${fmtTime(start)} to ${fmtTime(end)}.`;
     }
     const arrivalFact = firstWet ? (firstWet.time.getTime() <= start + 20 * 60000 ? 'Wet near arrival' : `Around ${fmtTime(firstWet.time)}`) : 'No wet period identified';
     const peakAmount = Math.max(peak.observedRate || 0, peak.modelAmount || 0);
@@ -424,10 +434,12 @@
         ]);
         let blend = null;
         try { blend = sky().blendAt(new Date(target)); } catch (_) {}
-        return visitSignalAt(target, frame, pointValue, ensemble, blend);
+        const signal = visitSignalAt(target, frame, pointValue, ensemble, blend);
+        try { signal.phase = sky().phaseAt(new Date(target)); } catch (_) {}
+        return signal;
       }));
       if (token !== state.token) return;
-      const band = await analyzeRainArea(samples, place).catch(() => ({ label: 'Rain-area detail unavailable', detail: 'The point forecast completed, but the surrounding spatial check did not.' }));
+      const band = await analyzeRainArea(samples, place).catch(() => ({ label: 'Nearby detail unavailable', detail: 'The point forecast completed, but the surrounding spatial check did not.' }));
       if (token !== state.token) return;
       state.result = buildVisitResult(draft.start, draft.end, samples, band, place);
       renderResult(state.result);
@@ -600,7 +612,7 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = '#9eb1ba';
     ctx.font = font(800, 21);
-    ctx.fillText('RAIN', px(930), px(266));
+    ctx.fillText('CHANCE', px(930), px(266));
     ctx.fillStyle = accent;
     ctx.font = font(700, 46);
     ctx.fillText(result.likelihood.value, px(930), px(314));
