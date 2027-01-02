@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "generatedAt": "2027-01-02T18:41:46.851Z",
+  "runs": 422,
+  "pending": 144,
+  "truthClock": {
+    "id": "utc-date-v1",
+    "since": "2026-12-28T03:30:58.071Z"
+  },
+  "locations": [
+    {
+      "id": "toronto",
+      "name": "Toronto"
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa"
+    },
+    {
+      "id": "hamilton",
+      "name": "Hamilton"
+    },
+    {
+      "id": "london",
+      "name": "London"
+    },
+    {
+      "id": "windsor",
+      "name": "Windsor"
+    },
+    {
+      "id": "kingston",
+      "name": "Kingston"
+    },
+    {
+      "id": "sudbury",
+      "name": "Greater Sudbury"
+    },
+    {
+      "id": "thunder-bay",
+      "name": "Thunder Bay"
+    }
+  ],
+  "leads": [
+    24,
+    48,
+    72
+  ],
+  "championWeights": {
+    "gem": 0.38,
+    "ifs": 0.27,
+    "gfs": 0.19,
+    "aifs": 0.16
+  },
+  "verdict": {
+    "generatedAt": "2027-01-02T18:41:55.801Z",
+    "mode": "sealed-prospective-champion-vs-challenger",
+    "approvedForBoundedIntegrationReview": false,
+    "autoPromotes": false,
+    "reason": "Court is accumulating prospective outcomes (360 scored, 14 wet truths).",
+    "checks": {
+      "candidateDistinct": true,
+      "historicalEvidence": true,
+      "unsupportedModelsFrozen": true,
+      "challengerFresh": true,
+      "prospectiveSample": false,
+      "brierImprovement": false,
+      "csiNonDegradation": true,
+      "missRateNonDegradation": true,
+      "falseAlarmNonDegradation": true,
+      "noBadLead": true
+    },
+    "minimums": {
+      "historicalEvidencePerSupportedModelLead": 500,
+      "historicallySupportedModels": 3,
+      "unsupportedModels": "must remain at champion weight",
+      "prospectiveSamples": 300,
+      "wetTruths": 45,
+      "perLeadSamples": 60,
+      "brierImprovement": ">=2%",
+      "csiDelta": ">=-0.5 percentage points",
+      "missRateDelta": "<=+1.5 percentage points",
+      "farDelta": "<=+2 percentage points",
+      "badLeadBrier": "no lead >3% worse"
+    },
+    "observed": {
+      "historicalEvidenceMinimum": 27427,
+      "historicallySupportedModels": [
+        "gem",
+        "ifs",
+        "gfs",
+        "aifs"
+      ],
+      "frozenUnsupportedModels": [],
+      "champion": {
+        "lead": "all",
+        "samples": 360,
+        "truthWet": 14,
+        "hits": 12,
+        "misses": 2,
+        "falseAlarms": 31,
+        "correctDry": 315,
+        "brierSum": 28.054800000000014,
+        "brierN": 360,
+        "amountAbsSum": 9.046999999999999,
+        "amountN": 332,
+        "accuracy": 0.9083333333333333,
+        "pod": 0.8571428571428571,
+        "missRate": 0.14285714285714285,
+        "far": 0.7209302325581395,
+        "csi": 0.26666666666666666,
+        "brier": 0.07793000000000004,
+        "amountMAE": 0.027249999999999996
+      },
+      "challenger": {
+        "lead": "all",
+        "samples": 360,
+        "truthWet": 14,
+        "hits": 12,
+        "misses": 2,
+        "falseAlarms": 31,
+        "correctDry": 315,
+        "brierSum": 28.07957383,
+        "brierN": 360,
+        "amountAbsSum": 9.067999999999998,
+        "amountN": 332,
+        "accuracy": 0.9083333333333333,
+        "pod": 0.8571428571428571,
+        "missRate": 0.14285714285714285,
+        "far": 0.7209302325581395,
+        "csi": 0.26666666666666666,
+        "brier": 0.07799881619444445,
+        "amountMAE": 0.027313253012048188
+      },
+      "brierRelativeImprovement": -0.0008830513851456988,
+      "csiDelta": 0,
+      "missRateDelta": 0,
+      "farDelta": 0,
+      "perLead": {
+        "24": {
+          "champion": {
+            "lead": 24,
+            "samples": 120,
+            "truthWet": 4,
+            "hits": 4,
+            "misses": 0,
+            "falseAlarms": 2,
+            "correctDry": 114,
+            "brierSum": 4.671499999999997,
+            "brierN": 120,
+            "amountAbsSum": 1.4689999999999996,
+            "amountN": 113,
+            "accuracy": 0.9833333333333333,
+            "pod": 1,
+            "missRate": 0,
+            "far": 0.3333333333333333,
+            "csi": 0.6666666666666666,
+            "brier": 0.03892916666666665,
+            "amountMAE": 0.012999999999999998
+          },
+          "challenger": {
+            "lead": 24,
+            "samples": 120,
+            "truthWet": 4,
+            "hits": 4,
+            "misses": 0,
+            "falseAlarms": 2,
+            "correctDry": 114,
+            "brierSum": 4.671061579999998,
+            "brierN": 120,
+            "amountAbsSum": 1.4679999999999995,
+            "amountN": 113,
+            "accuracy": 0.9833333333333333,
+            "pod": 1,
+            "missRate": 0,
+            "far": 0.3333333333333333,
+            "csi": 0.6666666666666666,
+            "brier": 0.038925513166666655,
+            "amountMAE": 0.012991150442477872
+          }
+        },
+        "48": {
+          "champion": {
+            "lead": 48,
+            "samples": 120,
+            "truthWet": 4,
+            "hits": 4,
+            "misses": 0,
+            "falseAlarms": 17,
+            "correctDry": 99,
+            "brierSum": 11.49800000000001,
+            "brierN": 120,
+            "amountAbsSum": 3.764999999999999,
+            "amountN": 110,
+            "accuracy": 0.8583333333333333,
+            "pod": 1,
+            "missRate": 0,
+            "far": 0.8095238095238095,
+            "csi": 0.19047619047619047,
+            "brier": 0.09581666666666674,
+            "amountMAE": 0.03422727272727272
+          },
+          "challenger": {
+            "lead": 48,
+            "samples": 120,
+            "truthWet": 4,
+            "hits": 4,
+            "misses": 0,
+            "falseAlarms": 17,
+            "correctDry": 99,
+            "brierSum": 11.521488460000011,
+            "brierN": 120,
+            "amountAbsSum": 3.775999999999999,
+            "amountN": 110,
+            "accuracy": 0.8583333333333333,
+            "pod": 1,
+            "missRate": 0,
+            "far": 0.8095238095238095,
+            "csi": 0.19047619047619047,
+            "brier": 0.09601240383333343,
+            "amountMAE": 0.03432727272727272
+          }
+        },
+        "72": {
+          "champion": {
+            "lead": 72,
+            "samples": 120,
+            "truthWet": 6,
+            "hits": 4,
+            "misses": 2,
+            "falseAlarms": 12,
+            "correctDry": 102,
+            "brierSum": 11.885300000000008,
+            "brierN": 120,
+            "amountAbsSum": 3.8130000000000006,
+            "amountN": 109,
+            "accuracy": 0.8833333333333333,
+            "pod": 0.6666666666666666,
+            "missRate": 0.3333333333333333,
+            "far": 0.75,
+            "csi": 0.2222222222222222,
+            "brier": 0.09904416666666674,
+            "amountMAE": 0.0349816513761468
+          },
+          "challenger": {
+            "lead": 72,
+            "samples": 120,
+            "truthWet": 6,
+            "hits": 4,
+            "misses": 2,
+            "falseAlarms": 12,
+            "correctDry": 102,
+            "brierSum": 11.887023789999992,
+            "brierN": 120,
+            "amountAbsSum": 3.824,
+            "amountN": 109,
+            "accuracy": 0.8833333333333333,
+            "pod": 0.6666666666666666,
+            "missRate": 0.3333333333333333,
+            "far": 0.75,
+            "csi": 0.2222222222222222,
+            "brier": 0.09905853158333326,
+            "amountMAE": 0.03508256880733945
+          }
+        }
+      }
+    },
+    "candidate": {
+      "generatedAt": "2027-01-02T07:10:53.402Z",
+      "currentRegime": {
+        "asOf": "2026-12-30",
+        "pna": "neutral",
+        "nao": "positive",
+        "ao": "neutral",
+        "enso": "el-nino",
+        "mjo": "quiet"
+      },
+      "weightsByLead": {
+        "24": {
+          "gem": 0.3846384638463846,
+          "ifs": 0.2703270327032703,
+          "gfs": 0.1849184918491849,
+          "aifs": 0.1601160116011601
+        },
+        "48": {
+          "gem": 0.3831,
+          "ifs": 0.2678,
+          "gfs": 0.1892,
+          "aifs": 0.1599
+        },
+        "72": {
+          "gem": 0.3828999999999999,
+          "ifs": 0.26739999999999997,
+          "gfs": 0.18919999999999995,
+          "aifs": 0.16049999999999998
+        }
+      }
+    },
+    "evidencePolicy": {
+      "current": 2,
+      "effectiveAt": "2026-08-13T21:22:00Z",
+      "stateCreatedAt": "2026-08-12T23:21:08.966Z",
+      "hoursOfEvidenceBeforePolicy": 22
+    }
+  },
+  "note": "The court stores champion and challenger forecasts before observations exist, then scores both against the same ECCC truth. It cannot change live production by itself."
+}
