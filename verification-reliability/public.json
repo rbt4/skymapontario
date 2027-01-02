@@ -1,0 +1,5436 @@
+{
+  "schema": 1,
+  "generatedAt": "2027-01-02T18:39:00.884Z",
+  "runs": 419,
+  "pending": 943,
+  "truthClock": {
+    "id": "utc-date-v1",
+    "since": "2026-12-28T03:30:56.438Z"
+  },
+  "sources": [
+    "best_match",
+    "weathernext2",
+    "model_consensus",
+    "eccc_official",
+    "skymap_blend",
+    "skymap_learned"
+  ],
+  "leads": [
+    6,
+    12,
+    24,
+    48,
+    72
+  ],
+  "note": "Prospective reliability verification. ECE/Brier and observed frequency are calculated only after the forecast valid time passes. Calibration maps use beta-style shrinkage toward the original probability plus monotonic PAVA and are shadow-only.",
+  "metrics": [
+    {
+      "source": "best_match",
+      "lead": 12,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.011042187499999995,
+      "ece": 0.03546875,
+      "reliabilityComponent": 0.010582394935344828,
+      "resolution": 0.0302734375,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 116,
+          "wet": 0,
+          "probSum": 140,
+          "meanProbability": 1.206896551724138,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 6,
+          "wet": 0,
+          "probSum": 81,
+          "meanProbability": 13.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 1,
+          "probSum": 27,
+          "meanProbability": 27,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 36,
+          "meanProbability": 36,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 59,
+          "meanProbability": 59,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 60,
+          "meanProbability": 60,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 1,
+          "probSum": 76,
+          "meanProbability": 76,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 1,
+          "wet": 1,
+          "probSum": 99,
+          "meanProbability": 99,
+          "observedFrequency": 1
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 12,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.011042187499999995,
+      "ece": 0.03546875,
+      "reliabilityComponent": 0.010582394935344828,
+      "resolution": 0.0302734375,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 116,
+          "wet": 0,
+          "probSum": 140,
+          "meanProbability": 1.206896551724138,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 6,
+          "wet": 0,
+          "probSum": 81,
+          "meanProbability": 13.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 1,
+          "probSum": 27,
+          "meanProbability": 27,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 36,
+          "meanProbability": 36,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 59,
+          "meanProbability": 59,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 60,
+          "meanProbability": 60,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 1,
+          "probSum": 76,
+          "meanProbability": 76,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 1,
+          "wet": 1,
+          "probSum": 99,
+          "meanProbability": 99,
+          "observedFrequency": 1
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 12,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.05111258265625,
+      "ece": 0.0728796875,
+      "reliabilityComponent": 0.03190059884320952,
+      "resolution": 0.011783854166666666,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 106,
+          "wet": 0,
+          "probSum": 40.64000000000001,
+          "meanProbability": 0.3833962264150944,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 2,
+          "wet": 0,
+          "probSum": 28.130000000000003,
+          "meanProbability": 14.065000000000001,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 3,
+          "wet": 0,
+          "probSum": 78.13,
+          "meanProbability": 26.043333333333333,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 0,
+          "probSum": 182.82,
+          "meanProbability": 36.564,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 0,
+          "probSum": 93.76,
+          "meanProbability": 46.88,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 1,
+          "probSum": 156.26,
+          "meanProbability": 78.13,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 3,
+          "wet": 1,
+          "probSum": 259.37,
+          "meanProbability": 86.45666666666666,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 5,
+          "wet": 2,
+          "probSum": 493.75,
+          "meanProbability": 98.75,
+          "observedFrequency": 0.4
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 12,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.05111258265625,
+      "ece": 0.0728796875,
+      "reliabilityComponent": 0.03190059884320952,
+      "resolution": 0.011783854166666666,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 106,
+          "wet": 0,
+          "probSum": 40.64000000000001,
+          "meanProbability": 0.3833962264150944,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 2,
+          "wet": 0,
+          "probSum": 28.130000000000003,
+          "meanProbability": 14.065000000000001,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 3,
+          "wet": 0,
+          "probSum": 78.13,
+          "meanProbability": 26.043333333333333,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 0,
+          "probSum": 182.82,
+          "meanProbability": 36.564,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 0,
+          "probSum": 93.76,
+          "meanProbability": 46.88,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 1,
+          "probSum": 156.26,
+          "meanProbability": 78.13,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 3,
+          "wet": 1,
+          "probSum": 259.37,
+          "meanProbability": 86.45666666666666,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 5,
+          "wet": 2,
+          "probSum": 493.75,
+          "meanProbability": 98.75,
+          "observedFrequency": 0.4
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 12,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.04473203124999999,
+      "ece": 0.080390625,
+      "reliabilityComponent": 0.031841406249999996,
+      "resolution": 0.0173828125,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 93,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 15,
+          "wet": 0,
+          "probSum": 240,
+          "meanProbability": 16,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 27,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 10,
+          "wet": 1,
+          "probSum": 430,
+          "meanProbability": 43,
+          "observedFrequency": 0.1
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 108,
+          "meanProbability": 54,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 0,
+          "probSum": 62,
+          "meanProbability": 62,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 0,
+          "probSum": 162,
+          "meanProbability": 81,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 4,
+          "wet": 3,
+          "probSum": 400,
+          "meanProbability": 100,
+          "observedFrequency": 0.75
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 12,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.04473203124999999,
+      "ece": 0.080390625,
+      "reliabilityComponent": 0.031841406249999996,
+      "resolution": 0.0173828125,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 93,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 15,
+          "wet": 0,
+          "probSum": 240,
+          "meanProbability": 16,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 27,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 10,
+          "wet": 1,
+          "probSum": 430,
+          "meanProbability": 43,
+          "observedFrequency": 0.1
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 108,
+          "meanProbability": 54,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 0,
+          "probSum": 62,
+          "meanProbability": 62,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 0,
+          "probSum": 162,
+          "meanProbability": 81,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 4,
+          "wet": 3,
+          "probSum": 400,
+          "meanProbability": 100,
+          "observedFrequency": 0.75
+        }
+      ]
+    },
+    {
+      "source": "eccc_official",
+      "lead": 12,
+      "bucket": "all",
+      "samples": 112,
+      "wet": 2,
+      "brier": 0.0688392857142857,
+      "ece": 0.17946428571428572,
+      "reliabilityComponent": 0.055446428571428584,
+      "resolution": 0.0041454081632653055,
+      "uncertainty": 0.017538265306122448,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 28,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 18,
+          "wet": 0,
+          "probSum": 180,
+          "meanProbability": 10,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 42,
+          "wet": 0,
+          "probSum": 840,
+          "meanProbability": 20,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 9,
+          "wet": 0,
+          "probSum": 270,
+          "meanProbability": 30,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 7,
+          "wet": 0,
+          "probSum": 280,
+          "meanProbability": 40,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 8,
+          "wet": 2,
+          "probSum": 640,
+          "meanProbability": 80,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "eccc_official",
+      "lead": 12,
+      "bucket": "season:winter",
+      "samples": 112,
+      "wet": 2,
+      "brier": 0.0688392857142857,
+      "ece": 0.17946428571428572,
+      "reliabilityComponent": 0.055446428571428584,
+      "resolution": 0.0041454081632653055,
+      "uncertainty": 0.017538265306122448,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 28,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 18,
+          "wet": 0,
+          "probSum": 180,
+          "meanProbability": 10,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 42,
+          "wet": 0,
+          "probSum": 840,
+          "meanProbability": 20,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 9,
+          "wet": 0,
+          "probSum": 270,
+          "meanProbability": 30,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 7,
+          "wet": 0,
+          "probSum": 280,
+          "meanProbability": 40,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 8,
+          "wet": 2,
+          "probSum": 640,
+          "meanProbability": 80,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 72,
+      "bucket": "all",
+      "samples": 136,
+      "wet": 6,
+      "brier": 0.038075735294117646,
+      "ece": 0.02051470588235294,
+      "reliabilityComponent": 0.005046640180766271,
+      "resolution": 0.008355200024538406,
+      "uncertainty": 0.04217128027681662,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 103,
+          "wet": 1,
+          "probSum": 157,
+          "meanProbability": 1.5242718446601942,
+          "observedFrequency": 0.009708737864077669
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 23,
+          "wet": 3,
+          "probSum": 305,
+          "meanProbability": 13.26086956521739,
+          "observedFrequency": 0.13043478260869565
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 5,
+          "wet": 0,
+          "probSum": 128,
+          "meanProbability": 25.6,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 1,
+          "probSum": 91,
+          "meanProbability": 45.5,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 57,
+          "meanProbability": 57,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 1,
+          "probSum": 123,
+          "meanProbability": 61.5,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 72,
+      "bucket": "season:winter",
+      "samples": 136,
+      "wet": 6,
+      "brier": 0.038075735294117646,
+      "ece": 0.02051470588235294,
+      "reliabilityComponent": 0.005046640180766271,
+      "resolution": 0.008355200024538406,
+      "uncertainty": 0.04217128027681662,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 103,
+          "wet": 1,
+          "probSum": 157,
+          "meanProbability": 1.5242718446601942,
+          "observedFrequency": 0.009708737864077669
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 23,
+          "wet": 3,
+          "probSum": 305,
+          "meanProbability": 13.26086956521739,
+          "observedFrequency": 0.13043478260869565
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 5,
+          "wet": 0,
+          "probSum": 128,
+          "meanProbability": 25.6,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 1,
+          "probSum": 91,
+          "meanProbability": 45.5,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 57,
+          "meanProbability": 57,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 1,
+          "probSum": 123,
+          "meanProbability": 61.5,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 72,
+      "bucket": "all",
+      "samples": 136,
+      "wet": 6,
+      "brier": 0.06356785147058823,
+      "ece": 0.08904411764705882,
+      "reliabilityComponent": 0.03851442482160314,
+      "resolution": 0.016413704519240853,
+      "uncertainty": 0.04217128027681662,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 93,
+          "wet": 0,
+          "probSum": 129.69,
+          "meanProbability": 1.394516129032258,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 12,
+          "wet": 0,
+          "probSum": 168.76,
+          "meanProbability": 14.063333333333333,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 11,
+          "wet": 2,
+          "probSum": 278.15,
+          "meanProbability": 25.286363636363635,
+          "observedFrequency": 0.18181818181818182
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 2,
+          "probSum": 187.5,
+          "meanProbability": 37.5,
+          "observedFrequency": 0.4
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 0,
+          "probSum": 185.95000000000002,
+          "meanProbability": 46.487500000000004,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 51.56,
+          "meanProbability": 51.56,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 4,
+          "wet": 0,
+          "probSum": 253.13,
+          "meanProbability": 63.2825,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 0,
+          "probSum": 154.69,
+          "meanProbability": 77.345,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 0,
+          "probSum": 84.38,
+          "meanProbability": 84.38,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 2,
+          "probSum": 292.19,
+          "meanProbability": 97.39666666666666,
+          "observedFrequency": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 72,
+      "bucket": "season:winter",
+      "samples": 136,
+      "wet": 6,
+      "brier": 0.06356785147058823,
+      "ece": 0.08904411764705882,
+      "reliabilityComponent": 0.03851442482160314,
+      "resolution": 0.016413704519240853,
+      "uncertainty": 0.04217128027681662,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 93,
+          "wet": 0,
+          "probSum": 129.69,
+          "meanProbability": 1.394516129032258,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 12,
+          "wet": 0,
+          "probSum": 168.76,
+          "meanProbability": 14.063333333333333,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 11,
+          "wet": 2,
+          "probSum": 278.15,
+          "meanProbability": 25.286363636363635,
+          "observedFrequency": 0.18181818181818182
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 2,
+          "probSum": 187.5,
+          "meanProbability": 37.5,
+          "observedFrequency": 0.4
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 0,
+          "probSum": 185.95000000000002,
+          "meanProbability": 46.487500000000004,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 51.56,
+          "meanProbability": 51.56,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 4,
+          "wet": 0,
+          "probSum": 253.13,
+          "meanProbability": 63.2825,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 0,
+          "probSum": 154.69,
+          "meanProbability": 77.345,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 0,
+          "probSum": 84.38,
+          "meanProbability": 84.38,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 2,
+          "probSum": 292.19,
+          "meanProbability": 97.39666666666666,
+          "observedFrequency": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 72,
+      "bucket": "all",
+      "samples": 136,
+      "wet": 6,
+      "brier": 0.10885882352941184,
+      "ece": 0.16176470588235292,
+      "reliabilityComponent": 0.08050212928921568,
+      "resolution": 0.013937871528701979,
+      "uncertainty": 0.04217128027681662,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 79,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 16,
+          "wet": 0,
+          "probSum": 259,
+          "meanProbability": 16.1875,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 2,
+          "wet": 1,
+          "probSum": 70,
+          "meanProbability": 35,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 12,
+          "wet": 1,
+          "probSum": 516,
+          "meanProbability": 43,
+          "observedFrequency": 0.08333333333333333
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 13,
+          "wet": 1,
+          "probSum": 711,
+          "meanProbability": 54.69230769230769,
+          "observedFrequency": 0.07692307692307693
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 0,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 0,
+          "probSum": 146,
+          "meanProbability": 73,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 1,
+          "probSum": 81,
+          "meanProbability": 81,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 8,
+          "wet": 2,
+          "probSum": 800,
+          "meanProbability": 100,
+          "observedFrequency": 0.25
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 72,
+      "bucket": "season:winter",
+      "samples": 136,
+      "wet": 6,
+      "brier": 0.10885882352941184,
+      "ece": 0.16176470588235292,
+      "reliabilityComponent": 0.08050212928921568,
+      "resolution": 0.013937871528701979,
+      "uncertainty": 0.04217128027681662,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 79,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 16,
+          "wet": 0,
+          "probSum": 259,
+          "meanProbability": 16.1875,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 2,
+          "wet": 1,
+          "probSum": 70,
+          "meanProbability": 35,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 12,
+          "wet": 1,
+          "probSum": 516,
+          "meanProbability": 43,
+          "observedFrequency": 0.08333333333333333
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 13,
+          "wet": 1,
+          "probSum": 711,
+          "meanProbability": 54.69230769230769,
+          "observedFrequency": 0.07692307692307693
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 0,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 0,
+          "probSum": 146,
+          "meanProbability": 73,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 1,
+          "probSum": 81,
+          "meanProbability": 81,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 8,
+          "wet": 2,
+          "probSum": 800,
+          "meanProbability": 100,
+          "observedFrequency": 0.25
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 48,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.027933593750000003,
+      "ece": 0.048515625,
+      "reliabilityComponent": 0.013780311832264957,
+      "resolution": 0.01622596153846154,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 99,
+          "wet": 0,
+          "probSum": 88,
+          "meanProbability": 0.8888888888888888,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 13,
+          "wet": 1,
+          "probSum": 190,
+          "meanProbability": 14.615384615384615,
+          "observedFrequency": 0.07692307692307693
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 8,
+          "wet": 1,
+          "probSum": 188,
+          "meanProbability": 23.5,
+          "observedFrequency": 0.125
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 0,
+          "probSum": 174,
+          "meanProbability": 43.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 105,
+          "meanProbability": 52.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 2,
+          "probSum": 124,
+          "meanProbability": 62,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 48,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.027933593750000003,
+      "ece": 0.048515625,
+      "reliabilityComponent": 0.013780311832264957,
+      "resolution": 0.01622596153846154,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 99,
+          "wet": 0,
+          "probSum": 88,
+          "meanProbability": 0.8888888888888888,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 13,
+          "wet": 1,
+          "probSum": 190,
+          "meanProbability": 14.615384615384615,
+          "observedFrequency": 0.07692307692307693
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 8,
+          "wet": 1,
+          "probSum": 188,
+          "meanProbability": 23.5,
+          "observedFrequency": 0.125
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 0,
+          "probSum": 174,
+          "meanProbability": 43.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 105,
+          "meanProbability": 52.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 2,
+          "probSum": 124,
+          "meanProbability": 62,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 48,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.05416093187499999,
+      "ece": 0.08350156249999999,
+      "reliabilityComponent": 0.033824577339843745,
+      "resolution": 0.009830729166666666,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 98,
+          "wet": 0,
+          "probSum": 87.50000000000003,
+          "meanProbability": 0.8928571428571431,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 4,
+          "wet": 0,
+          "probSum": 53.14,
+          "meanProbability": 13.285,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 6,
+          "wet": 0,
+          "probSum": 154.7,
+          "meanProbability": 25.78333333333333,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 4,
+          "wet": 1,
+          "probSum": 131.25,
+          "meanProbability": 32.8125,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 0,
+          "probSum": 182.82,
+          "meanProbability": 45.705,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 107.82,
+          "meanProbability": 53.91,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 3,
+          "wet": 1,
+          "probSum": 200.01,
+          "meanProbability": 66.67,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 5,
+          "wet": 2,
+          "probSum": 384.39,
+          "meanProbability": 76.878,
+          "observedFrequency": 0.4
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 0,
+          "probSum": 167.19,
+          "meanProbability": 83.595,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 48,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.05416093187499999,
+      "ece": 0.08350156249999999,
+      "reliabilityComponent": 0.033824577339843745,
+      "resolution": 0.009830729166666666,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 98,
+          "wet": 0,
+          "probSum": 87.50000000000003,
+          "meanProbability": 0.8928571428571431,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 4,
+          "wet": 0,
+          "probSum": 53.14,
+          "meanProbability": 13.285,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 6,
+          "wet": 0,
+          "probSum": 154.7,
+          "meanProbability": 25.78333333333333,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 4,
+          "wet": 1,
+          "probSum": 131.25,
+          "meanProbability": 32.8125,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 0,
+          "probSum": 182.82,
+          "meanProbability": 45.705,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 107.82,
+          "meanProbability": 53.91,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 3,
+          "wet": 1,
+          "probSum": 200.01,
+          "meanProbability": 66.67,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 5,
+          "wet": 2,
+          "probSum": 384.39,
+          "meanProbability": 76.878,
+          "observedFrequency": 0.4
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 0,
+          "probSum": 167.19,
+          "meanProbability": 83.595,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 48,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.08726250000000006,
+      "ece": 0.128125,
+      "reliabilityComponent": 0.06577812499999999,
+      "resolution": 0.0087890625,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 82,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 21,
+          "wet": 0,
+          "probSum": 336,
+          "meanProbability": 16,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 27,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 3,
+          "wet": 0,
+          "probSum": 105,
+          "meanProbability": 35,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 1,
+          "wet": 0,
+          "probSum": 43,
+          "meanProbability": 43,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 5,
+          "wet": 0,
+          "probSum": 270,
+          "meanProbability": 54,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 1,
+          "probSum": 124,
+          "meanProbability": 62,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 4,
+          "wet": 1,
+          "probSum": 292,
+          "meanProbability": 73,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 3,
+          "wet": 1,
+          "probSum": 243,
+          "meanProbability": 81,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 6,
+          "wet": 1,
+          "probSum": 600,
+          "meanProbability": 100,
+          "observedFrequency": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 48,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.08726250000000006,
+      "ece": 0.128125,
+      "reliabilityComponent": 0.06577812499999999,
+      "resolution": 0.0087890625,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 82,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 21,
+          "wet": 0,
+          "probSum": 336,
+          "meanProbability": 16,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 27,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 3,
+          "wet": 0,
+          "probSum": 105,
+          "meanProbability": 35,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 1,
+          "wet": 0,
+          "probSum": 43,
+          "meanProbability": 43,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 5,
+          "wet": 0,
+          "probSum": 270,
+          "meanProbability": 54,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 1,
+          "probSum": 124,
+          "meanProbability": 62,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 4,
+          "wet": 1,
+          "probSum": 292,
+          "meanProbability": 73,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 3,
+          "wet": 1,
+          "probSum": 243,
+          "meanProbability": 81,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 6,
+          "wet": 1,
+          "probSum": 600,
+          "meanProbability": 100,
+          "observedFrequency": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 24,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.016402343749999996,
+      "ece": 0.029140625,
+      "reliabilityComponent": 0.005380223374079092,
+      "resolution": 0.019205729166666664,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 109,
+          "wet": 0,
+          "probSum": 133,
+          "meanProbability": 1.2201834862385321,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 11,
+          "wet": 0,
+          "probSum": 140,
+          "meanProbability": 12.727272727272727,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 4,
+          "wet": 1,
+          "probSum": 91,
+          "meanProbability": 22.75,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 1,
+          "probSum": 31,
+          "meanProbability": 31,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 3,
+          "wet": 2,
+          "probSum": 222,
+          "meanProbability": 74,
+          "observedFrequency": 0.6666666666666666
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 24,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.016402343749999996,
+      "ece": 0.029140625,
+      "reliabilityComponent": 0.005380223374079092,
+      "resolution": 0.019205729166666664,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 109,
+          "wet": 0,
+          "probSum": 133,
+          "meanProbability": 1.2201834862385321,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 11,
+          "wet": 0,
+          "probSum": 140,
+          "meanProbability": 12.727272727272727,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 4,
+          "wet": 1,
+          "probSum": 91,
+          "meanProbability": 22.75,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 1,
+          "probSum": 31,
+          "meanProbability": 31,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 3,
+          "wet": 2,
+          "probSum": 222,
+          "meanProbability": 74,
+          "observedFrequency": 0.6666666666666666
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 24,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.054638995625,
+      "ece": 0.0756875,
+      "reliabilityComponent": 0.03428877365876962,
+      "resolution": 0.009440104166666666,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 99,
+          "wet": 0,
+          "probSum": 62.52,
+          "meanProbability": 0.6315151515151516,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 7,
+          "wet": 0,
+          "probSum": 92.19999999999999,
+          "meanProbability": 13.171428571428569,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 6,
+          "wet": 1,
+          "probSum": 164.07,
+          "meanProbability": 27.345,
+          "observedFrequency": 0.16666666666666666
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 31.25,
+          "meanProbability": 31.25,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 6,
+          "wet": 1,
+          "probSum": 260.95000000000005,
+          "meanProbability": 43.491666666666674,
+          "observedFrequency": 0.16666666666666666
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 115.62,
+          "meanProbability": 57.81,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 0,
+          "probSum": 79.69,
+          "meanProbability": 79.69,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 0,
+          "probSum": 168.75,
+          "meanProbability": 84.375,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 4,
+          "wet": 2,
+          "probSum": 393.75,
+          "meanProbability": 98.4375,
+          "observedFrequency": 0.5
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 24,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.054638995625,
+      "ece": 0.0756875,
+      "reliabilityComponent": 0.03428877365876962,
+      "resolution": 0.009440104166666666,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 99,
+          "wet": 0,
+          "probSum": 62.52,
+          "meanProbability": 0.6315151515151516,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 7,
+          "wet": 0,
+          "probSum": 92.19999999999999,
+          "meanProbability": 13.171428571428569,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 6,
+          "wet": 1,
+          "probSum": 164.07,
+          "meanProbability": 27.345,
+          "observedFrequency": 0.16666666666666666
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 31.25,
+          "meanProbability": 31.25,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 6,
+          "wet": 1,
+          "probSum": 260.95000000000005,
+          "meanProbability": 43.491666666666674,
+          "observedFrequency": 0.16666666666666666
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 115.62,
+          "meanProbability": 57.81,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 0,
+          "probSum": 79.69,
+          "meanProbability": 79.69,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 0,
+          "probSum": 168.75,
+          "meanProbability": 84.375,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 4,
+          "wet": 2,
+          "probSum": 393.75,
+          "meanProbability": 98.4375,
+          "observedFrequency": 0.5
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 24,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.04038828124999998,
+      "ece": 0.08992187500000001,
+      "reliabilityComponent": 0.035167447916666664,
+      "resolution": 0.025065104166666664,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 90,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 18,
+          "wet": 0,
+          "probSum": 294,
+          "meanProbability": 16.333333333333332,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 11,
+          "wet": 0,
+          "probSum": 473,
+          "meanProbability": 43,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 54,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 62,
+          "meanProbability": 62,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 2,
+          "probSum": 162,
+          "meanProbability": 81,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 1,
+          "probSum": 300,
+          "meanProbability": 100,
+          "observedFrequency": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 24,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 4,
+      "brier": 0.04038828124999998,
+      "ece": 0.08992187500000001,
+      "reliabilityComponent": 0.035167447916666664,
+      "resolution": 0.025065104166666664,
+      "uncertainty": 0.0302734375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 90,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 18,
+          "wet": 0,
+          "probSum": 294,
+          "meanProbability": 16.333333333333332,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 11,
+          "wet": 0,
+          "probSum": 473,
+          "meanProbability": 43,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 54,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 62,
+          "meanProbability": 62,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 2,
+          "probSum": 162,
+          "meanProbability": 81,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 1,
+          "probSum": 300,
+          "meanProbability": 100,
+          "observedFrequency": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "source": "eccc_official",
+      "lead": 24,
+      "bucket": "all",
+      "samples": 112,
+      "wet": 2,
+      "brier": 0.07999999999999996,
+      "ece": 0.17857142857142855,
+      "reliabilityComponent": 0.06396164021164022,
+      "resolution": 0.0014999055177626606,
+      "uncertainty": 0.017538265306122448,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 25,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 27,
+          "wet": 1,
+          "probSum": 270,
+          "meanProbability": 10,
+          "observedFrequency": 0.037037037037037035
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 37,
+          "wet": 0,
+          "probSum": 740,
+          "meanProbability": 20,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 0,
+          "probSum": 150,
+          "meanProbability": 30,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 8,
+          "wet": 0,
+          "probSum": 320,
+          "meanProbability": 40,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 4,
+          "wet": 0,
+          "probSum": 240,
+          "meanProbability": 60,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 6,
+          "wet": 1,
+          "probSum": 480,
+          "meanProbability": 80,
+          "observedFrequency": 0.16666666666666666
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "eccc_official",
+      "lead": 24,
+      "bucket": "season:winter",
+      "samples": 112,
+      "wet": 2,
+      "brier": 0.07999999999999996,
+      "ece": 0.17857142857142855,
+      "reliabilityComponent": 0.06396164021164022,
+      "resolution": 0.0014999055177626606,
+      "uncertainty": 0.017538265306122448,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 25,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 27,
+          "wet": 1,
+          "probSum": 270,
+          "meanProbability": 10,
+          "observedFrequency": 0.037037037037037035
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 37,
+          "wet": 0,
+          "probSum": 740,
+          "meanProbability": 20,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 0,
+          "probSum": 150,
+          "meanProbability": 30,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 8,
+          "wet": 0,
+          "probSum": 320,
+          "meanProbability": 40,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 4,
+          "wet": 0,
+          "probSum": 240,
+          "meanProbability": 60,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 6,
+          "wet": 1,
+          "probSum": 480,
+          "meanProbability": 80,
+          "observedFrequency": 0.16666666666666666
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 6,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 5,
+      "brier": 0.024043750000000006,
+      "ece": 0.039843750000000004,
+      "reliabilityComponent": 0.013992903761061947,
+      "resolution": 0.02816162109375,
+      "uncertainty": 0.03753662109375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 113,
+          "wet": 0,
+          "probSum": 104,
+          "meanProbability": 0.9203539823008849,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 5,
+          "wet": 0,
+          "probSum": 66,
+          "meanProbability": 13.2,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 5,
+          "wet": 2,
+          "probSum": 115,
+          "meanProbability": 23,
+          "observedFrequency": 0.4
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 1,
+          "wet": 1,
+          "probSum": 43,
+          "meanProbability": 43,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 58,
+          "meanProbability": 58,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 69,
+          "meanProbability": 69,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 1,
+          "probSum": 77,
+          "meanProbability": 77,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 0,
+          "probSum": 86,
+          "meanProbability": 86,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "best_match",
+      "lead": 6,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 5,
+      "brier": 0.024043750000000006,
+      "ece": 0.039843750000000004,
+      "reliabilityComponent": 0.013992903761061947,
+      "resolution": 0.02816162109375,
+      "uncertainty": 0.03753662109375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 113,
+          "wet": 0,
+          "probSum": 104,
+          "meanProbability": 0.9203539823008849,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 5,
+          "wet": 0,
+          "probSum": 66,
+          "meanProbability": 13.2,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 5,
+          "wet": 2,
+          "probSum": 115,
+          "meanProbability": 23,
+          "observedFrequency": 0.4
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 1,
+          "wet": 1,
+          "probSum": 43,
+          "meanProbability": 43,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 0,
+          "probSum": 58,
+          "meanProbability": 58,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 69,
+          "meanProbability": 69,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 1,
+          "probSum": 77,
+          "meanProbability": 77,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 0,
+          "probSum": 86,
+          "meanProbability": 86,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 6,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 5,
+      "brier": 0.04396200890625001,
+      "ece": 0.06408906249999999,
+      "reliabilityComponent": 0.03345397352902307,
+      "resolution": 0.02738037109375,
+      "uncertainty": 0.03753662109375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 107,
+          "wet": 0,
+          "probSum": 51.57,
+          "meanProbability": 0.4819626168224299,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 4,
+          "wet": 0,
+          "probSum": 54.699999999999996,
+          "meanProbability": 13.674999999999999,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 3,
+          "wet": 0,
+          "probSum": 75,
+          "meanProbability": 25,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 37.5,
+          "meanProbability": 37.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 106.25,
+          "meanProbability": 53.125,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 1,
+          "probSum": 154.69,
+          "meanProbability": 77.345,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 4,
+          "wet": 0,
+          "probSum": 345.31,
+          "meanProbability": 86.3275,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 5,
+          "wet": 4,
+          "probSum": 495.32,
+          "meanProbability": 99.064,
+          "observedFrequency": 0.8
+        }
+      ]
+    },
+    {
+      "source": "weathernext2",
+      "lead": 6,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 5,
+      "brier": 0.04396200890625001,
+      "ece": 0.06408906249999999,
+      "reliabilityComponent": 0.03345397352902307,
+      "resolution": 0.02738037109375,
+      "uncertainty": 0.03753662109375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 107,
+          "wet": 0,
+          "probSum": 51.57,
+          "meanProbability": 0.4819626168224299,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 4,
+          "wet": 0,
+          "probSum": 54.699999999999996,
+          "meanProbability": 13.674999999999999,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 3,
+          "wet": 0,
+          "probSum": 75,
+          "meanProbability": 25,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 37.5,
+          "meanProbability": 37.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 0,
+          "probSum": 106.25,
+          "meanProbability": 53.125,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 2,
+          "wet": 1,
+          "probSum": 154.69,
+          "meanProbability": 77.345,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 4,
+          "wet": 0,
+          "probSum": 345.31,
+          "meanProbability": 86.3275,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 5,
+          "wet": 4,
+          "probSum": 495.32,
+          "meanProbability": 99.064,
+          "observedFrequency": 0.8
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 6,
+      "bucket": "all",
+      "samples": 128,
+      "wet": 5,
+      "brier": 0.03339453124999999,
+      "ece": 0.056015625,
+      "reliabilityComponent": 0.01587559185606061,
+      "resolution": 0.0200176816998106,
+      "uncertainty": 0.03753662109375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 98,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 11,
+          "wet": 0,
+          "probSum": 176,
+          "meanProbability": 16,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 11,
+          "wet": 1,
+          "probSum": 473,
+          "meanProbability": 43,
+          "observedFrequency": 0.09090909090909091
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 3,
+          "wet": 2,
+          "probSum": 186,
+          "meanProbability": 62,
+          "observedFrequency": 0.6666666666666666
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 2,
+          "probSum": 300,
+          "meanProbability": 100,
+          "observedFrequency": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "source": "model_consensus",
+      "lead": 6,
+      "bucket": "season:winter",
+      "samples": 128,
+      "wet": 5,
+      "brier": 0.03339453124999999,
+      "ece": 0.056015625,
+      "reliabilityComponent": 0.01587559185606061,
+      "resolution": 0.0200176816998106,
+      "uncertainty": 0.03753662109375,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 98,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 11,
+          "wet": 0,
+          "probSum": 176,
+          "meanProbability": 16,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 54,
+          "meanProbability": 27,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 11,
+          "wet": 1,
+          "probSum": 473,
+          "meanProbability": 43,
+          "observedFrequency": 0.09090909090909091
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 3,
+          "wet": 2,
+          "probSum": 186,
+          "meanProbability": 62,
+          "observedFrequency": 0.6666666666666666
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 2,
+          "probSum": 300,
+          "meanProbability": 100,
+          "observedFrequency": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "source": "eccc_official",
+      "lead": 6,
+      "bucket": "all",
+      "samples": 112,
+      "wet": 3,
+      "brier": 0.062321428571428576,
+      "ece": 0.16071428571428573,
+      "reliabilityComponent": 0.045580357142857145,
+      "resolution": 0.009327168367346938,
+      "uncertainty": 0.026068239795918366,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 37,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 12,
+          "wet": 0,
+          "probSum": 120,
+          "meanProbability": 10,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 38,
+          "wet": 0,
+          "probSum": 760,
+          "meanProbability": 20,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 10,
+          "wet": 0,
+          "probSum": 300,
+          "meanProbability": 30,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 7,
+          "wet": 0,
+          "probSum": 280,
+          "meanProbability": 40,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 8,
+          "wet": 3,
+          "probSum": 640,
+          "meanProbability": 80,
+          "observedFrequency": 0.375
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "eccc_official",
+      "lead": 6,
+      "bucket": "season:winter",
+      "samples": 112,
+      "wet": 3,
+      "brier": 0.062321428571428576,
+      "ece": 0.16071428571428573,
+      "reliabilityComponent": 0.045580357142857145,
+      "resolution": 0.009327168367346938,
+      "uncertainty": 0.026068239795918366,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 37,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": 0,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 12,
+          "wet": 0,
+          "probSum": 120,
+          "meanProbability": 10,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 38,
+          "wet": 0,
+          "probSum": 760,
+          "meanProbability": 20,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 10,
+          "wet": 0,
+          "probSum": 300,
+          "meanProbability": 30,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 7,
+          "wet": 0,
+          "probSum": 280,
+          "meanProbability": 40,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 8,
+          "wet": 3,
+          "probSum": 640,
+          "meanProbability": 80,
+          "observedFrequency": 0.375
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 6,
+      "bucket": "all",
+      "samples": 104,
+      "wet": 5,
+      "brier": 0.02769615384615385,
+      "ece": 0.054230769230769235,
+      "reliabilityComponent": 0.013681049776027191,
+      "resolution": 0.03214373767258383,
+      "uncertainty": 0.0457655325443787,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 83,
+          "wet": 0,
+          "probSum": 86,
+          "meanProbability": 1.036144578313253,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 10,
+          "wet": 0,
+          "probSum": 149,
+          "meanProbability": 14.9,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 21,
+          "meanProbability": 21,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 1,
+          "probSum": 179,
+          "meanProbability": 44.75,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 2,
+          "probSum": 115,
+          "meanProbability": 57.5,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 0,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 2,
+          "probSum": 279,
+          "meanProbability": 93,
+          "observedFrequency": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 6,
+      "bucket": "season:winter",
+      "samples": 104,
+      "wet": 5,
+      "brier": 0.02769615384615385,
+      "ece": 0.054230769230769235,
+      "reliabilityComponent": 0.013681049776027191,
+      "resolution": 0.03214373767258383,
+      "uncertainty": 0.0457655325443787,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 83,
+          "wet": 0,
+          "probSum": 86,
+          "meanProbability": 1.036144578313253,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 10,
+          "wet": 0,
+          "probSum": 149,
+          "meanProbability": 14.9,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 21,
+          "meanProbability": 21,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 4,
+          "wet": 1,
+          "probSum": 179,
+          "meanProbability": 44.75,
+          "observedFrequency": 0.25
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 2,
+          "wet": 2,
+          "probSum": 115,
+          "meanProbability": 57.5,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 0,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 3,
+          "wet": 2,
+          "probSum": 279,
+          "meanProbability": 93,
+          "observedFrequency": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 12,
+      "bucket": "all",
+      "samples": 96,
+      "wet": 4,
+      "brier": 0.031736458333333335,
+      "ece": 0.0690625,
+      "reliabilityComponent": 0.025047735920852358,
+      "resolution": 0.03298611111111111,
+      "uncertainty": 0.03993055555555555,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 73,
+          "wet": 0,
+          "probSum": 79,
+          "meanProbability": 1.082191780821918,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 8,
+          "wet": 0,
+          "probSum": 112,
+          "meanProbability": 14,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 23,
+          "meanProbability": 23,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 0,
+          "probSum": 185,
+          "meanProbability": 37,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 3,
+          "wet": 1,
+          "probSum": 131,
+          "meanProbability": 43.666666666666664,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 0,
+          "probSum": 135,
+          "meanProbability": 67.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 0,
+          "probSum": 73,
+          "meanProbability": 73,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 1,
+          "probSum": 86,
+          "meanProbability": 86,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 2,
+          "wet": 2,
+          "probSum": 189,
+          "meanProbability": 94.5,
+          "observedFrequency": 1
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 12,
+      "bucket": "season:winter",
+      "samples": 96,
+      "wet": 4,
+      "brier": 0.031736458333333335,
+      "ece": 0.0690625,
+      "reliabilityComponent": 0.025047735920852358,
+      "resolution": 0.03298611111111111,
+      "uncertainty": 0.03993055555555555,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 73,
+          "wet": 0,
+          "probSum": 79,
+          "meanProbability": 1.082191780821918,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 8,
+          "wet": 0,
+          "probSum": 112,
+          "meanProbability": 14,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 23,
+          "meanProbability": 23,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 5,
+          "wet": 0,
+          "probSum": 185,
+          "meanProbability": 37,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 3,
+          "wet": 1,
+          "probSum": 131,
+          "meanProbability": 43.666666666666664,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 0,
+          "probSum": 135,
+          "meanProbability": 67.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 0,
+          "probSum": 73,
+          "meanProbability": 73,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 1,
+          "wet": 1,
+          "probSum": 86,
+          "meanProbability": 86,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 2,
+          "wet": 2,
+          "probSum": 189,
+          "meanProbability": 94.5,
+          "observedFrequency": 1
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 24,
+      "bucket": "all",
+      "samples": 88,
+      "wet": 4,
+      "brier": 0.04027499999999999,
+      "ece": 0.09,
+      "reliabilityComponent": 0.028731268037518035,
+      "resolution": 0.032024793388429756,
+      "uncertainty": 0.04338842975206612,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 63,
+          "wet": 0,
+          "probSum": 55,
+          "meanProbability": 0.873015873015873,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 8,
+          "wet": 0,
+          "probSum": 118,
+          "meanProbability": 14.75,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 3,
+          "wet": 0,
+          "probSum": 76,
+          "meanProbability": 25.333333333333332,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 6,
+          "wet": 0,
+          "probSum": 214,
+          "meanProbability": 35.666666666666664,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 0,
+          "probSum": 94,
+          "meanProbability": 47,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 1,
+          "probSum": 50,
+          "meanProbability": 50,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 1,
+          "probSum": 162,
+          "meanProbability": 81,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 2,
+          "wet": 1,
+          "probSum": 188,
+          "meanProbability": 94,
+          "observedFrequency": 0.5
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 24,
+      "bucket": "season:winter",
+      "samples": 88,
+      "wet": 4,
+      "brier": 0.04027499999999999,
+      "ece": 0.09,
+      "reliabilityComponent": 0.028731268037518035,
+      "resolution": 0.032024793388429756,
+      "uncertainty": 0.04338842975206612,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 63,
+          "wet": 0,
+          "probSum": 55,
+          "meanProbability": 0.873015873015873,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 8,
+          "wet": 0,
+          "probSum": 118,
+          "meanProbability": 14.75,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 3,
+          "wet": 0,
+          "probSum": 76,
+          "meanProbability": 25.333333333333332,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 6,
+          "wet": 0,
+          "probSum": 214,
+          "meanProbability": 35.666666666666664,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 0,
+          "probSum": 94,
+          "meanProbability": 47,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 1,
+          "probSum": 50,
+          "meanProbability": 50,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 2,
+          "wet": 1,
+          "probSum": 162,
+          "meanProbability": 81,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 2,
+          "wet": 1,
+          "probSum": 188,
+          "meanProbability": 94,
+          "observedFrequency": 0.5
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 48,
+      "bucket": "all",
+      "samples": 72,
+      "wet": 2,
+      "brier": 0.023666666666666666,
+      "ece": 0.043611111111111114,
+      "reliabilityComponent": 0.007753002906422718,
+      "resolution": 0.010802469135802467,
+      "uncertainty": 0.02700617283950617,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 53,
+          "wet": 0,
+          "probSum": 8,
+          "meanProbability": 0.1509433962264151,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 11,
+          "wet": 0,
+          "probSum": 150,
+          "meanProbability": 13.636363636363637,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 51,
+          "meanProbability": 25.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 35,
+          "meanProbability": 35,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 3,
+          "wet": 1,
+          "probSum": 136,
+          "meanProbability": 45.333333333333336,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 1,
+          "probSum": 134,
+          "meanProbability": 67,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 48,
+      "bucket": "season:winter",
+      "samples": 72,
+      "wet": 2,
+      "brier": 0.023666666666666666,
+      "ece": 0.043611111111111114,
+      "reliabilityComponent": 0.007753002906422718,
+      "resolution": 0.010802469135802467,
+      "uncertainty": 0.02700617283950617,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 53,
+          "wet": 0,
+          "probSum": 8,
+          "meanProbability": 0.1509433962264151,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 11,
+          "wet": 0,
+          "probSum": 150,
+          "meanProbability": 13.636363636363637,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 0,
+          "probSum": 51,
+          "meanProbability": 25.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 1,
+          "wet": 0,
+          "probSum": 35,
+          "meanProbability": 35,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 3,
+          "wet": 1,
+          "probSum": 136,
+          "meanProbability": 45.333333333333336,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 2,
+          "wet": 1,
+          "probSum": 134,
+          "meanProbability": 67,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_learned",
+      "lead": 24,
+      "bucket": "all",
+      "samples": 72,
+      "wet": 3,
+      "brier": 0.01961760819444445,
+      "ece": 0.04427083333333333,
+      "reliabilityComponent": 0.0194299643939394,
+      "resolution": 0.03993055555555556,
+      "uncertainty": 0.03993055555555555,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 66,
+          "wet": 0,
+          "probSum": 72.89999999999998,
+          "meanProbability": 1.1045454545454543,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 2,
+          "wet": 0,
+          "probSum": 31.39,
+          "meanProbability": 15.695,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 2,
+          "probSum": 51.93,
+          "meanProbability": 25.965,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 1,
+          "wet": 0,
+          "probSum": 44.38,
+          "meanProbability": 44.38,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 1,
+          "probSum": 77.99,
+          "meanProbability": 77.99,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_learned",
+      "lead": 24,
+      "bucket": "season:winter",
+      "samples": 72,
+      "wet": 3,
+      "brier": 0.01961760819444445,
+      "ece": 0.04427083333333333,
+      "reliabilityComponent": 0.0194299643939394,
+      "resolution": 0.03993055555555556,
+      "uncertainty": 0.03993055555555555,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 66,
+          "wet": 0,
+          "probSum": 72.89999999999998,
+          "meanProbability": 1.1045454545454543,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 2,
+          "wet": 0,
+          "probSum": 31.39,
+          "meanProbability": 15.695,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 2,
+          "probSum": 51.93,
+          "meanProbability": 25.965,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 1,
+          "wet": 0,
+          "probSum": 44.38,
+          "meanProbability": 44.38,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 1,
+          "wet": 1,
+          "probSum": 77.99,
+          "meanProbability": 77.99,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 72,
+      "bucket": "all",
+      "samples": 56,
+      "wet": 4,
+      "brier": 0.038417857142857136,
+      "ece": 0.03892857142857143,
+      "reliabilityComponent": 0.0068811507936507935,
+      "resolution": 0.033588435374149656,
+      "uncertainty": 0.0663265306122449,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 36,
+          "wet": 0,
+          "probSum": 4,
+          "meanProbability": 0.1111111111111111,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 10,
+          "wet": 0,
+          "probSum": 145,
+          "meanProbability": 14.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 21,
+          "meanProbability": 21,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 6,
+          "wet": 2,
+          "probSum": 200,
+          "meanProbability": 33.333333333333336,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 1,
+          "probSum": 87,
+          "meanProbability": 43.5,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_blend",
+      "lead": 72,
+      "bucket": "season:winter",
+      "samples": 56,
+      "wet": 4,
+      "brier": 0.038417857142857136,
+      "ece": 0.03892857142857143,
+      "reliabilityComponent": 0.0068811507936507935,
+      "resolution": 0.033588435374149656,
+      "uncertainty": 0.0663265306122449,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 36,
+          "wet": 0,
+          "probSum": 4,
+          "meanProbability": 0.1111111111111111,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 10,
+          "wet": 0,
+          "probSum": 145,
+          "meanProbability": 14.5,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 1,
+          "wet": 0,
+          "probSum": 21,
+          "meanProbability": 21,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 6,
+          "wet": 2,
+          "probSum": 200,
+          "meanProbability": 33.333333333333336,
+          "observedFrequency": 0.3333333333333333
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 2,
+          "wet": 1,
+          "probSum": 87,
+          "meanProbability": 43.5,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 1,
+          "wet": 1,
+          "probSum": 65,
+          "meanProbability": 65,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_learned",
+      "lead": 48,
+      "bucket": "all",
+      "samples": 56,
+      "wet": 2,
+      "brier": 0.016683958214285713,
+      "ece": 0.03603928571428571,
+      "reliabilityComponent": 0.008633661212938005,
+      "resolution": 0.025510204081632654,
+      "uncertainty": 0.03443877551020408,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 53,
+          "wet": 0,
+          "probSum": 83.98999999999998,
+          "meanProbability": 1.5847169811320752,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 2,
+          "wet": 1,
+          "probSum": 28.46,
+          "meanProbability": 14.23,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 1,
+          "probSum": 53.71,
+          "meanProbability": 53.71,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_learned",
+      "lead": 48,
+      "bucket": "season:winter",
+      "samples": 56,
+      "wet": 2,
+      "brier": 0.016683958214285713,
+      "ece": 0.03603928571428571,
+      "reliabilityComponent": 0.008633661212938005,
+      "resolution": 0.025510204081632654,
+      "uncertainty": 0.03443877551020408,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 53,
+          "wet": 0,
+          "probSum": 83.98999999999998,
+          "meanProbability": 1.5847169811320752,
+          "observedFrequency": 0
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 2,
+          "wet": 1,
+          "probSum": 28.46,
+          "meanProbability": 14.23,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 1,
+          "wet": 1,
+          "probSum": 53.71,
+          "meanProbability": 53.71,
+          "observedFrequency": 1
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_learned",
+      "lead": 72,
+      "bucket": "all",
+      "samples": 40,
+      "wet": 4,
+      "brier": 0.07365040800000001,
+      "ece": 0.059365,
+      "reliabilityComponent": 0.01755960661764706,
+      "resolution": 0.028235294117647067,
+      "uncertainty": 0.09000000000000001,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 34,
+          "wet": 1,
+          "probSum": 66.13,
+          "meanProbability": 1.9449999999999998,
+          "observedFrequency": 0.029411764705882353
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 4,
+          "wet": 2,
+          "probSum": 53.82,
+          "meanProbability": 13.455,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 1,
+          "probSum": 42.59,
+          "meanProbability": 21.295,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    },
+    {
+      "source": "skymap_learned",
+      "lead": 72,
+      "bucket": "season:winter",
+      "samples": 40,
+      "wet": 4,
+      "brier": 0.07365040800000001,
+      "ece": 0.059365,
+      "reliabilityComponent": 0.01755960661764706,
+      "resolution": 0.028235294117647067,
+      "uncertainty": 0.09000000000000001,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 10,
+          "n": 34,
+          "wet": 1,
+          "probSum": 66.13,
+          "meanProbability": 1.9449999999999998,
+          "observedFrequency": 0.029411764705882353
+        },
+        {
+          "lo": 10,
+          "hi": 20,
+          "n": 4,
+          "wet": 2,
+          "probSum": 53.82,
+          "meanProbability": 13.455,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 20,
+          "hi": 30,
+          "n": 2,
+          "wet": 1,
+          "probSum": 42.59,
+          "meanProbability": 21.295,
+          "observedFrequency": 0.5
+        },
+        {
+          "lo": 30,
+          "hi": 40,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 40,
+          "hi": 50,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 50,
+          "hi": 60,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 60,
+          "hi": 70,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 70,
+          "hi": 80,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 80,
+          "hi": 90,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        },
+        {
+          "lo": 90,
+          "hi": 100,
+          "n": 0,
+          "wet": 0,
+          "probSum": 0,
+          "meanProbability": null,
+          "observedFrequency": null
+        }
+      ]
+    }
+  ]
+}

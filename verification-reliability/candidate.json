@@ -1,0 +1,2252 @@
+{
+  "schema": 1,
+  "generatedAt": "2027-01-02T18:39:00.884Z",
+  "approved": false,
+  "autoApplies": false,
+  "guardrails": {
+    "minimumSamples": 500,
+    "minimumWetTruths": 50,
+    "minimumSamplesPerAdjustedBin": 25,
+    "priorEquivalentSamplesPerBin": 20,
+    "maxAdjustmentPercentagePoints": 15,
+    "activationRequires": "separate prospective champion-vs-challenger improvement"
+  },
+  "candidates": {
+    "best_match|12": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 116,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 6,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "weathernext2|12": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 106,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 3,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 5,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 3,
+          "rawObserved": 0.3333333333333333,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 5,
+          "rawObserved": 0.4,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "model_consensus|12": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 93,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 15,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 10,
+          "rawObserved": 0.1,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 4,
+          "rawObserved": 0.75,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "eccc_official|12": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 112/2.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 28,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 18,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 42,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 9,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 7,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 8,
+          "rawObserved": 0.25,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "best_match|72": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 136/6.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 103,
+          "rawObserved": 0.009708737864077669,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 23,
+          "rawObserved": 0.13043478260869565,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 5,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "weathernext2|72": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 136/6.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 93,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 12,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 11,
+          "rawObserved": 0.18181818181818182,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 5,
+          "rawObserved": 0.4,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 3,
+          "rawObserved": 0.6666666666666666,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "model_consensus|72": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 136/6.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 79,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 16,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 12,
+          "rawObserved": 0.08333333333333333,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 13,
+          "rawObserved": 0.07692307692307693,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 8,
+          "rawObserved": 0.25,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "best_match|48": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 99,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 13,
+          "rawObserved": 0.07692307692307693,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 8,
+          "rawObserved": 0.125,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 2,
+          "rawObserved": 1,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "weathernext2|48": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 98,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 6,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 4,
+          "rawObserved": 0.25,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 3,
+          "rawObserved": 0.3333333333333333,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 5,
+          "rawObserved": 0.4,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "model_consensus|48": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 82,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 21,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 3,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 5,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 4,
+          "rawObserved": 0.25,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 3,
+          "rawObserved": 0.3333333333333333,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 6,
+          "rawObserved": 0.16666666666666666,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "best_match|24": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 109,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 11,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 4,
+          "rawObserved": 0.25,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 3,
+          "rawObserved": 0.6666666666666666,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "weathernext2|24": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 99,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 7,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 6,
+          "rawObserved": 0.16666666666666666,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 6,
+          "rawObserved": 0.16666666666666666,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 4,
+          "rawObserved": 0.5,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "model_consensus|24": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 90,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 18,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 11,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 2,
+          "rawObserved": 1,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 3,
+          "rawObserved": 0.3333333333333333,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "eccc_official|24": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 112/2.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 25,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 27,
+          "rawObserved": 0.037037037037037035,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 37,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 5,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 8,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 6,
+          "rawObserved": 0.16666666666666666,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "best_match|6": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/5.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 113,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 5,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 5,
+          "rawObserved": 0.4,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "weathernext2|6": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/5.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 107,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 3,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 4,
+          "rawObserved": 0,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 5,
+          "rawObserved": 0.8,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "model_consensus|6": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 128/5.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 98,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 11,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 11,
+          "rawObserved": 0.09090909090909091,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 3,
+          "rawObserved": 0.6666666666666666,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 3,
+          "rawObserved": 0.6666666666666666,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "eccc_official|6": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 112/3.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 37,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 12,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 38,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 10,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 7,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 8,
+          "rawObserved": 0.375,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_blend|6": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 104/5.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 83,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 10,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 4,
+          "rawObserved": 0.25,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 2,
+          "rawObserved": 1,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 3,
+          "rawObserved": 0.6666666666666666,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_blend|12": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 96/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 73,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 8,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 5,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 3,
+          "rawObserved": 0.3333333333333333,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 2,
+          "rawObserved": 1,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_blend|24": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 88/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 63,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 8,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 3,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 6,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_blend|48": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 72/2.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 53,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 11,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 3,
+          "rawObserved": 0.3333333333333333,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_learned|24": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 72/3.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 66,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 2,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 2,
+          "rawObserved": 1,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_blend|72": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 56/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 36,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 10,
+          "rawObserved": 0,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 1,
+          "rawObserved": 0,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 6,
+          "rawObserved": 0.3333333333333333,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_learned|48": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 56/2.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 53,
+          "rawObserved": 0,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 1,
+          "rawObserved": 1,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    },
+    "skymap_learned|72": {
+      "readyForReview": false,
+      "reason": "Need 500 samples and 50 wet truths; currently 40/4.",
+      "mapping": [
+        {
+          "fromLo": 0,
+          "fromHi": 10,
+          "samples": 34,
+          "rawObserved": 0.029411764705882353,
+          "shadowTo": 5,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 10,
+          "fromHi": 20,
+          "samples": 4,
+          "rawObserved": 0.5,
+          "shadowTo": 15,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 20,
+          "fromHi": 30,
+          "samples": 2,
+          "rawObserved": 0.5,
+          "shadowTo": 25,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 30,
+          "fromHi": 40,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 35,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 40,
+          "fromHi": 50,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 45,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 50,
+          "fromHi": 60,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 55,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 60,
+          "fromHi": 70,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 65,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 70,
+          "fromHi": 80,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 75,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 80,
+          "fromHi": 90,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 85,
+          "activeForReview": false
+        },
+        {
+          "fromLo": 90,
+          "fromHi": 100,
+          "samples": 0,
+          "rawObserved": null,
+          "shadowTo": 95,
+          "activeForReview": false
+        }
+      ]
+    }
+  }
+}
